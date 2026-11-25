@@ -132,6 +132,25 @@ module.exports = function(eleventyConfig) {
     return [...tagSet].sort();
   });
 
+
+  // --- Careers section ---
+  const CAREER_STAGES = ["Open", "Understand", "Map", "Decide", "Act"];
+  const careerKey = (item) => {
+    const st = CAREER_STAGES.indexOf(item.data.stage);
+    return (st < 0 ? 9 : st) * 100 + (item.data.bonus ? 99 : (item.data.number || 0));
+  };
+
+  // All tools and bonus cards, in conversation order (stage, then number, bonus cards last in a stage)
+  eleventyConfig.addCollection("careerToolsSorted", (collectionApi) => {
+    return collectionApi.getFilteredByTag("careerTool").sort((a, b) => careerKey(a) - careerKey(b));
+  });
+
+  eleventyConfig.addFilter("careerTools", (items) => (items || []).filter(i => !i.data.bonus));
+  eleventyConfig.addFilter("careerBonus", (items) => (items || []).filter(i => i.data.bonus));
+  eleventyConfig.addFilter("careerByDoor", (items, door) => (items || []).filter(i => (i.data.doors || []).includes(door)));
+  eleventyConfig.addFilter("careerByStage", (items, stage) => (items || []).filter(i => i.data.stage === stage));
+  eleventyConfig.addFilter("careerBySlug", (items, slug) => (items || []).find(i => i.data.slug === slug));
+
   // --- Markdown config ---
   const markdownIt = require("markdown-it");
   const md = markdownIt({ html: true, breaks: true, linkify: true });

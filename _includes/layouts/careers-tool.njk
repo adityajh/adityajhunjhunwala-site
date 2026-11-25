@@ -1,0 +1,38 @@
+---
+layout: base.njk
+---
+{%- set doorLabels = { students: "Students", parents: "Parents", educators: "Educators", counsellors: "Counsellors" } -%}
+<div class="careers">
+  <header class="c-hero c-hero--tool">
+    <div class="wrap">
+      <nav class="crumb" aria-label="Breadcrumb"><a href="/careers/">Career clarity</a><span aria-hidden="true"> / </span><a href="/careers/tools/">Tool library</a></nav>
+      <p class="for">Tool {{ number }} of 9, {{ stage }}</p>
+      <h1>{{ title }}</h1>
+      <p class="sub-l">{{ subline }}</p>
+      <p class="ask ask--lg">{{ question }}</p>
+      <p class="lede">{{ summary }}</p>
+      <div class="ct-actions">
+        {%- if template %}<a class="btn-c" href="{{ template }}">Download the printable template (PDF)</a>{% endif %}
+        {%- if video %}<a class="link-c" href="{{ video }}" target="_blank" rel="noopener">Watch the short video</a>{% endif %}
+      </div>
+      {%- if doors and doors.length %}
+      <p class="ct-doors">Made for {% for d in doors %}<a href="/careers/{{ d }}/">{{ doorLabels[d] | lower }}</a>{% if loop.revindex == 2 %} and {% elif not loop.last %}, {% endif %}{% endfor %}, and free for anyone.</p>
+      {%- endif %}
+    </div>
+  </header>
+
+  <article class="wrap ct-body">
+    {{ content | safe }}
+  </article>
+
+  {%- if sources and sources.length %}
+  <section class="c-sources wrap" aria-labelledby="sources-h">
+    <h2 id="sources-h">Sources</h2>
+    <ol>
+      {%- for s in sources %}
+      <li>{{ s }}</li>
+      {%- endfor %}
+    </ol>
+  </section>
+  {%- endif %}
+</div>

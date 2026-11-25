@@ -36,6 +36,9 @@
 
   <!-- CSS -->
   <link rel="stylesheet" href="/css/style.css">
+  {%- if extraCss %}
+  <link rel="stylesheet" href="{{ extraCss }}">
+  {%- endif %}
 
   <!-- JSON-LD: Person (site-wide) -->
   <script type="application/ld+json">

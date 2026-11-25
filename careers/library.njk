@@ -1,0 +1,60 @@
+---
+layout: base.njk
+title: "Career clarity: the tool library"
+description: "Nine career tools in five stages, plus four bonus cards. Each runs on paper, in one sitting, and ends in a question the student answers."
+permalink: /careers/tools/
+jsonLd: |
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Career clarity: tool library",
+    "url": "https://www.adityajhunjhunwala.com/careers/tools/",
+    "inLanguage": "en-IN",
+    "isAccessibleForFree": true,
+    "author": { "@type": "Person", "name": "Aditya Jhunjhunwala", "url": "https://www.adityajhunjhunwala.com/" }
+  }
+---
+{%- set tools = collections.careerToolsSorted | careerTools -%}
+{%- set bonus = collections.careerToolsSorted | careerBonus -%}
+<div class="careers">
+  <header class="c-hero c-hero--door">
+    <div class="wrap">
+      <nav class="crumb" aria-label="Breadcrumb"><a href="/careers/">Career clarity</a></nav>
+      <p class="for">The tool library</p>
+      <h1>Nine tools, in the order of a real conversation.</h1>
+      <p class="lede">Each one runs on paper, in one sitting, with one family or a whole class. Each ends in a question the student answers, not advice they receive.</p>
+    </div>
+  </header>
+
+  <section class="c-list">
+    <div class="wrap">
+      <ol class="stagebar" aria-label="The five stages">
+        {%- for st in careers.stages %}
+        {%- set g = tools | careerByStage(st.name) %}
+        <li><a href="#{{ st.id }}"><span>{% if g.length == 1 %}Tool {{ g[0].data.number }}{% else %}Tools {% for t in g %}{{ t.data.number }}{% if not loop.last %} and {% endif %}{% endfor %}{% endif %}</span>{{ st.name }}</a></li>
+        {%- endfor %}
+      </ol>
+
+      {%- for st in careers.stages %}
+      {%- set group = tools | careerByStage(st.name) %}
+      <div class="stage" id="{{ st.id }}">
+        <div class="stage-h"><h2>{{ st.name }}</h2></div>
+        <div>
+          {%- for tool in group %}
+          {% include "careers/tool-row.njk" %}
+          {%- endfor %}
+        </div>
+      </div>
+      {%- endfor %}
+
+      <div class="bonus">
+        <h2>Plus four bonus cards</h2>
+        <ul>
+          {%- for b in bonus %}
+          <li><b>{{ b.data.title }}</b>{{ b.data.summary }}{% if b.data.status != "live" %} <span class="soon">Coming soon</span>{% endif %}</li>
+          {%- endfor %}
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>

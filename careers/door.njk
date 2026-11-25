@@ -1,0 +1,61 @@
+---
+layout: base.njk
+pagination:
+  data: careers.doors
+  size: 1
+  alias: door
+permalink: "/careers/{{ door.slug }}/"
+eleventyComputed:
+  title: "Career clarity for {{ door.label | lower }}"
+  description: "{{ door.question }} {{ door.intro }}"
+---
+{%- set rows = collections.careerToolsSorted | careerByDoor(door.slug) -%}
+<div class="careers">
+  <header class="c-hero c-hero--door">
+    <div class="wrap">
+      <nav class="crumb" aria-label="Breadcrumb"><a href="/careers/">Career clarity</a></nav>
+      <p class="for">{{ door.for }}</p>
+      <h1 class="door-h1">{{ door.question }}</h1>
+      <p class="lede">{{ door.intro }}</p>
+    </div>
+  </header>
+
+  <section class="c-list" aria-labelledby="tools-h">
+    <div class="wrap">
+      <h2 id="tools-h" class="h-small">Your tools, in order</h2>
+      <div class="rows">
+        {%- if door.pyma %}
+        <div class="t-row">
+          <div class="no"><span class="no-b">Start</span></div>
+          <div>
+            <h3 class="t-title"><a href="/pyma/">Career archetype</a></h3>
+            <span class="sub">A live session with PYMA</span>
+            <p>A three-act live session for young people working out what kind of work fits them. Nine interactive screens find your career archetype, then a two-page plan for what to try next.</p>
+          </div>
+          <div class="ask-col"><a class="go" href="/pyma/">Open the tool</a></div>
+        </div>
+        {%- endif %}
+        {%- for tool in rows %}
+        {% include "careers/tool-row.njk" %}
+        {%- endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="c-next on-navy" aria-labelledby="next-h">
+    <div class="wrap c-next-grid">
+      <div>
+        <h2 id="next-h">{{ door.next.title }}</h2>
+        <p>{{ door.next.text }}</p>
+      </div>
+      <div class="c-next-links">
+        {%- for l in door.next.links %}
+        {%- set href = site.social.instagram if l.url == "instagram" else l.url %}
+        <a class="{{ 'btn-c' if loop.first else 'link-c' }}" href="{{ href }}"{% if l.url == "instagram" %} target="_blank" rel="noopener"{% endif %}>{{ l.label }}</a>
+        {%- endfor %}
+      </div>
+    </div>
+  </section>
+
+  <p class="wrap c-back"><a href="/careers/tools/">See the full tool library</a></p>
+</div>

@@ -1,0 +1,102 @@
+{
+  "stages": [
+    { "name": "Open", "id": "stage-open" },
+    { "name": "Understand", "id": "stage-understand" },
+    { "name": "Map", "id": "stage-map" },
+    { "name": "Decide", "id": "stage-decide" },
+    { "name": "Act", "id": "stage-act" }
+  ],
+  "steps": [
+    {
+      "title": "See the ground shift",
+      "text": "The degree used to be the aspiration. Now it is the floor: the entry rung of many careers is being automated, and recruiters increasingly ask for proof of work.",
+      "tools": ["three-layers-of-skill"]
+    },
+    {
+      "title": "Know yourself",
+      "text": "By 17, a parent and child already hold seventeen years of data about what suits this young person, so no test is needed to start. The useful questions are about environment and nature, not prestige: city or quiet, competitive or collaborative, selling or creating.",
+      "tools": ["seventeen-years-of-data", "five-colours-of-work"]
+    },
+    {
+      "title": "Read the terrain",
+      "text": "Careers are not all the same kind of room. Two questions show which room you are in, and what it asks you to get good at: can I start tomorrow, and is there a seat when I get good?",
+      "tools": ["thaali-map", "three-pathways"]
+    },
+    {
+      "title": "Decide",
+      "text": "Beginners should say yes to almost everything; experts earn the right to say no. Keep the unit small, a short experiment rather than a five-year plan, and most career choices turn out to be more reversible than they look.",
+      "tools": ["decision-funnel", "six-questions-before-a-big-decision"]
+    },
+    {
+      "title": "Build",
+      "text": "Real work is the curriculum: volume builds capability, and the payoff arrives late and all at once. What compounds is you: your judgment, your relationships and your body of work.",
+      "tools": ["1095-day-swap", "30-day-proof-sprint", "know-grow-show"]
+    },
+    {
+      "title": "Hold it lightly",
+      "text": "Skills expire; learners do not. Graduation is a door in, not a door out.",
+      "tools": []
+    }
+  ],
+  "doors": [
+    {
+      "slug": "students",
+      "label": "Students",
+      "for": "For students, 16 to 21",
+      "question": "What should I actually do next? Am I behind?",
+      "intro": "Nobody needs a five-year plan at 17. Start with one tool below: each one ends in a question only you can answer, and none of them needs a sign-up.",
+      "pyma": true,
+      "next": {
+        "title": "Your next step",
+        "text": "Pick one tool above and finish it this week. Then follow along on Instagram for more.",
+        "links": [
+          { "label": "Start with the career archetype", "url": "/pyma/" },
+          { "label": "Follow on Instagram", "url": "instagram" }
+        ]
+      }
+    },
+    {
+      "slug": "parents",
+      "label": "Parents",
+      "for": "For parents",
+      "question": "Am I steering my child right, without pushing?",
+      "intro": "You already hold seventeen years of data on your child, more than any test can give you. These tools help you ask better questions together, so the decision stays theirs and the support stays yours.",
+      "next": {
+        "title": "Your next step",
+        "text": "Get Aditya's weekly letter, and read Restless to Remarkable, his companion for parents and teenagers.",
+        "links": [
+          { "label": "Get the weekly letter", "url": "/subscribe/" },
+          { "label": "Read Restless to Remarkable", "url": "/books/" }
+        ]
+      }
+    },
+    {
+      "slug": "educators",
+      "label": "Educators",
+      "for": "For teachers, principals and college faculty",
+      "question": "How do I bring this into a class or a staff room?",
+      "intro": "Every tool here runs on paper, in one sitting, with a whole class or a staff room. Pick one, run it in a single period, and let the students' answers lead the discussion.",
+      "next": {
+        "title": "Your next step",
+        "text": "Invite Aditya to run a session for your students or a workshop for your staff.",
+        "links": [
+          { "label": "Invite Aditya to your school", "url": "/speaking/" }
+        ]
+      }
+    },
+    {
+      "slug": "counsellors",
+      "label": "Counsellors",
+      "for": "For career counsellors",
+      "question": "What do I say when a family asks which college?",
+      "intro": "The most useful thing you can do in that moment is change the question. These three tools move the conversation from brands to how the next three years will be spent, what kind of career it is, and what to say yes to now.",
+      "next": {
+        "title": "Your next step",
+        "text": "Join the free live session on Saturday 12 December, 10:00 to 11:30 am IST, where three tools from this library are run live on real student cases.",
+        "links": [
+          { "label": "Save a seat for 12 December", "url": "/counsellors/webinar/" }
+        ]
+      }
+    }
+  ]
+}

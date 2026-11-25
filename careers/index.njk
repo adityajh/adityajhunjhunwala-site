@@ -1,0 +1,89 @@
+---
+layout: base.njk
+title: "Career clarity"
+description: "Free career tools for students, parents, educators and counsellors, by Aditya Jhunjhunwala. One library, four doors, in the order a career is actually built. No sign-up."
+permalink: /careers/
+jsonLd: |
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Career clarity",
+    "description": "Free career tools for students, parents, educators and counsellors, in the order a career is actually built.",
+    "url": "https://www.adityajhunjhunwala.com/careers/",
+    "inLanguage": "en-IN",
+    "isAccessibleForFree": true,
+    "author": { "@type": "Person", "name": "Aditya Jhunjhunwala", "url": "https://www.adityajhunjhunwala.com/" },
+    "hasPart": [
+      { "@type": "WebPage", "name": "Career clarity for students", "url": "https://www.adityajhunjhunwala.com/careers/students/" },
+      { "@type": "WebPage", "name": "Career clarity for parents", "url": "https://www.adityajhunjhunwala.com/careers/parents/" },
+      { "@type": "WebPage", "name": "Career clarity for educators", "url": "https://www.adityajhunjhunwala.com/careers/educators/" },
+      { "@type": "WebPage", "name": "Career clarity for counsellors", "url": "https://www.adityajhunjhunwala.com/careers/counsellors/" },
+      { "@type": "CollectionPage", "name": "Career clarity: tool library", "url": "https://www.adityajhunjhunwala.com/careers/tools/" }
+    ]
+  }
+---
+{%- set all = collections.careerToolsSorted -%}
+<div class="careers">
+  <header class="c-hero on-navy">
+    <div class="wrap c-hero-grid">
+      <div>
+        <p class="for">For students, parents, educators and counsellors</p>
+        <h1>Career clarity</h1>
+        <p class="lede">A career is not picked once. It is built, in order. Most of the worry comes from jumping straight to the decision without the steps that come before it, and never reaching the ones that come after.</p>
+        <p class="lede lede--sm">Every tool here is free and open. No sign-up, no email, nothing to fill in online.</p>
+      </div>
+      <ul class="c-quick" aria-label="Start here">
+        <li><a href="/pyma/"><b>Find your career archetype</b>A live, three-act session for young people working out what kind of work fits them.</a></li>
+        <li><a href="/counsellors/webinar/"><b>Free live session, Saturday 12 December</b>For counsellors and educators: three tools run live on real student cases.</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="c-steps" aria-labelledby="steps-h">
+    <div class="wrap">
+      <p class="label">The career story</p>
+      <h2 id="steps-h">Six steps, in order.</h2>
+      <ol class="steps">
+        {%- for s in careers.steps %}
+        <li class="step">
+          <div class="no">{{ loop.index }}</div>
+          <div>
+            <h3>{{ s.title }}</h3>
+            <p>{{ s.text }}</p>
+          </div>
+          <div class="step-tools">
+            {%- if s.tools.length %}
+            <p class="mini">Tools for this step</p>
+            <ul>
+              {%- for slug in s.tools %}
+              {%- set t = all | careerBySlug(slug) %}
+              {%- if t %}
+              <li>{% if t.data.status == "live" and not t.data.bonus %}<a href="{{ t.url }}">{{ t.data.title }}</a>{% else %}{{ t.data.title }} <span class="soon">Coming soon</span>{% endif %}</li>
+              {%- endif %}
+              {%- endfor %}
+            </ul>
+            {%- endif %}
+          </div>
+        </li>
+        {%- endfor %}
+      </ol>
+    </div>
+  </section>
+
+  <section class="c-doors on-navy" aria-labelledby="doors-h">
+    <div class="wrap">
+      <p class="label">Four doors, one library</p>
+      <h2 id="doors-h">Start with your question.</h2>
+      <div class="doors">
+        {%- for d in careers.doors %}
+        <a class="door" href="/careers/{{ d.slug }}/">
+          <span class="door-for">{{ d.label }}</span>
+          <span class="door-q">{{ d.question }}</span>
+          <span class="door-go">Tools for {{ d.label | lower }}</span>
+        </a>
+        {%- endfor %}
+      </div>
+      <p class="c-lib">Or browse <a href="/careers/tools/">the full tool library</a>: nine tools in five stages, plus four bonus cards.</p>
+    </div>
+  </section>
+</div>

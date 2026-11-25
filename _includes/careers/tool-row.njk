@@ -1,0 +1,15 @@
+{#- One tool or bonus card as a hairline-ruled row. Expects `tool` (a collection item). -#}
+{%- set d = tool.data -%}
+{%- set live = (d.status == "live") and not d.bonus -%}
+<div class="t-row{% if not live %} is-draft{% endif %}">
+  <div class="no">{% if d.bonus %}<span class="no-b">Bonus</span>{% else %}{{ d.number }}{% endif %}</div>
+  <div>
+    <h3 class="t-title">{% if live %}<a href="{{ tool.url }}">{{ d.title }}</a>{% else %}{{ d.title }}{% endif %}</h3>
+    {%- if d.subline %}<span class="sub">{{ d.subline }}</span>{% endif %}
+    <p>{{ d.summary }}</p>
+  </div>
+  <div class="ask-col">
+    {%- if d.question %}<p class="ask">{{ d.question }}</p>{% endif %}
+    {%- if live %}<a class="go" href="{{ tool.url }}">Open the tool</a>{% else %}<span class="soon">Coming soon</span>{% endif %}
+  </div>
+</div>
