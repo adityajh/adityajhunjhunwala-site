@@ -12,6 +12,7 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy("cv");
   eleventyConfig.addPassthroughCopy("pyma");
   eleventyConfig.addPassthroughCopy("counsellors");
+  eleventyConfig.addPassthroughCopy("careers/templates");
   eleventyConfig.addPassthroughCopy("favicon.ico");
   eleventyConfig.addPassthroughCopy("favicon.svg");
   eleventyConfig.addPassthroughCopy("apple-touch-icon.png");
