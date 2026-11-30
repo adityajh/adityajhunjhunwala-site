@@ -10,21 +10,24 @@ const AUDIENCES = {
   portfolio: "964241d7-e734-4287-b671-dfa8d7168e31", // Magnet: Portfolio (Build your proof of work)
   letters:   "c58a5996-3a4d-4b59-9535-dd046c8c4a4b", // AdiLetters (Eat. Play. Love. weekly letter)
   pyma:      "e7dfca31-3954-48ed-bfae-84e88f62115b", // Magnet: PYMA (career archetype session)
-  "counsellor-webinar-2026-12-12": "6c7c5d80-3b4e-4cb4-951e-618af23d4987", // Webinar: Change the question (12 Dec 2026), /counsellors/webinar
+  "counsellor-webinar-2026-12-16": "6c7c5d80-3b4e-4cb4-951e-618af23d4987", // Webinar: Change the question (16 Dec 2026), /counsellors/webinar
+  "counsellor-webinar-2026-12-12": "6c7c5d80-3b4e-4cb4-951e-618af23d4987", // old key: a page cached before the move to 16 Dec
 };
 
 // Webinar registrations: Resend audience (for the reminder and follow-up mails), the outreach CRM
 // (contact + org, tag, a call reminder when they ask for a session), and a notification to Adi that
 // says whether the CRM write worked. Registrants get a short confirmation.
 const WEBINARS = {
-  "counsellor-webinar-2026-12-12": {
-    crmTag: "Webinar-12Dec2026",
+  "counsellor-webinar-2026-12-16": {
+    crmTag: "Webinar-16Dec2026", // moved from 12 Dec on 30 Nov 2026; earlier registrants keep Webinar-12Dec2026
     crmSessionTag: "Session requested", // must exist in the CRM tag registry (Tags page); added in its own call
     notifyCc: ["akshay@letsenterprise.in"], // Akshay Jain, counsellor funnel owner (confirmed by Adi 24 Nov 2026)
-    title: "Change the question: three tools you can use the next day",
-    when: "Saturday 12 December 2026, 10:00 to 11:30 am IST, online",
+    title: "Change the question: two tools you can use the next day",
+    when: "Wednesday 16 December 2026, 11:00 am to 12:00 noon IST, online",
   },
 };
+// A page cached before the move still posts the old key: treat it as the 16 Dec session.
+WEBINARS["counsellor-webinar-2026-12-12"] = WEBINARS["counsellor-webinar-2026-12-16"];
 const FROM = "Aditya Jhunjhunwala <aditya@letters.letsenterprise.in>";
 const NOTIFY_TO = "aditya@letsenterprise.in";
 
@@ -78,7 +81,7 @@ async function toCrm(f, w) {
   if (!token) return "skipped (CRM_BOT_TOKEN not set on Vercel)";
   const day = new Date().toISOString().slice(0, 10);
   const notes = `Webinar registration ${day} (${w.when}). Role: ${f.role || "?"}.` +
-    (f.session === "YES" ? " Asked for a free session for their students or parents." : "");
+    (f.session === "YES" ? " Asked for a session for their students or parents." : "");
   const contact = { name: f.name || f.email, email: f.email, phone: f.phone || undefined, city: f.city || undefined,
     designation: f.role || undefined, notes };
   let made = await crmCall(token, "/contacts/with-org", { contact, org: crmOrgFor(f) });
@@ -103,7 +106,7 @@ async function toCrm(f, w) {
   if (f.session === "YES" && orgId) {
     const due = new Date(Date.now() + 2 * 864e5).toISOString().slice(0, 10);
     const a = await crmCall(token, "/actions", { org_id: orgId, contact_id: contactId, kind: "call", due_on: due,
-      note: `Webinar registrant asked for a free session for their students or parents (${f.city || "city?"}). In person in Pune or Mumbai, online elsewhere.` });
+      note: `Webinar registrant asked for a session for their students or parents (${f.city || "city?"}). In person in Pune or Mumbai, online elsewhere.` });
     how += a.status === 200 ? "; call reminder filed" : `; reminder failed (${a.status})`;
   }
   return `${how} (contact ${contactId}, org ${orgId})`;
@@ -193,8 +196,8 @@ export default async function handler(req, res) {
         const first = contact.first_name || "there";
         await sendEmail(key, {
           from: FROM, to: [email], reply_to: NOTIFY_TO,
-          subject: "You are registered: Change the question, Sat 12 Dec",
-          html: `<p>Hi ${esc(first)},</p><p>You are registered for <b>${esc(w.title)}</b>.</p><p><b>When:</b> ${esc(w.when)}.</p><p><b>Something to use tomorrow:</b> <a href="https://www.adityajhunjhunwala.com/counsellors/webinar/eight-questions-before-which-college.pdf">Eight questions to ask before &ldquo;which college?&rdquo;</a> (one-page PDF). Print it, ask the student and the parent separately, and start with the rows where their answers differ.</p><p>I will email you the joining link before the session, and a reminder the day before. After the session you get the recording and printable templates for the three tools we run live. If you cannot make it live, you still get both.</p><p>If you have a student case you would like us to think about together, just reply to this email.</p><p>Aditya</p><p style="color:#8C8577;font-size:13px">You are getting this because you registered at adityajhunjhunwala.com/counsellors/webinar. Reply "unsubscribe" and we will remove you.</p>`,
+          subject: "You are registered: Change the question, Wed 16 Dec",
+          html: `<p>Hi ${esc(first)},</p><p>You are registered for <b>${esc(w.title)}</b>.</p><p><b>When:</b> ${esc(w.when)}.</p><p><b>Something to use tomorrow:</b> <a href="https://www.adityajhunjhunwala.com/counsellors/webinar/eight-questions-before-which-college.pdf">Eight questions to ask before &ldquo;which college?&rdquo;</a> (one-page PDF). Print it, ask the student and the parent separately, and start with the rows where their answers differ.</p><p>I will email you the joining link before the session, and a reminder the day before. After the session you get the recording and printable templates for the two tools we run live. If you cannot make it live, you still get both.</p><p>If you have a student case you would like us to think about together, just reply to this email.</p><p>Aditya</p><p style="color:#8C8577;font-size:13px">You are getting this because you registered at adityajhunjhunwala.com/counsellors/webinar. Reply "unsubscribe" and we will remove you.</p>`,
         });
       }
   } catch (e) {
