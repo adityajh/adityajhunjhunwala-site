@@ -21,7 +21,7 @@ const WEBINARS = {
   "counsellor-webinar-2026-12-16": {
     crmTag: "Webinar-16Dec2026", // moved from 12 Dec on 30 Nov 2026; earlier registrants keep Webinar-12Dec2026
     crmSessionTag: "Session requested", // must exist in the CRM tag registry (Tags page); added in its own call
-    notifyCc: ["akshay@letsenterprise.in"], // Akshay Jain, counsellor funnel owner (confirmed by Adi 24 Nov 2026)
+    notifyCc: ["akshay@letsenterprise.in", "akshayaj224@gmail.com"], // Akshay Jain, counsellor funnel owner (both addresses, Adi 1 Dec 2026)
     title: "Change the question: two tools you can use the next day",
     when: "Wednesday 16 December 2026, 11:00 am to 12:00 noon IST, online",
   },
