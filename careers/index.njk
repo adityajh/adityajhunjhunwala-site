@@ -22,10 +22,22 @@ jsonLd: |
   <p class="careers-eyebrow">Careers</p>
   <h1>Career clarity</h1>
   <p class="careers-lede">A credential will not tell a young person what to do next. Real work and honest self-knowledge will, and these tools help with both.</p>
-  <p>A career is not picked once. It is built in order, in six steps. Most of the worry comes from jumping straight to step four, picking a career, without the three before it. Every tool here is free to use and print.</p>
+  <p>Every tool here is free to use and print. Start with the question that sounds most like yours.</p>
 </div>
 
-<h2 class="careers-measure">Six steps, in order</h2>
+<h2>Who are you?</h2>
+<div class="careers-grid careers-grid--doors">
+  {%- for door in careersData.doors %}
+  <a class="careers-card" href="/careers/{{ door.slug }}/">
+    <div class="careers-card__label">{{ door.who }}</div>
+    <div class="careers-card__q">{{ door.question }}</div>
+    <div class="careers-card__go">{{ door.label }}: start here &rarr;</div>
+  </a>
+  {%- endfor %}
+</div>
+
+<h2 class="careers-measure">Or start at the beginning: six steps</h2>
+<p class="careers-measure">A career is not picked once. It is built in order. Most of the worry comes from jumping straight to step four, picking a career, without the three before it.</p>
 <ol class="careers-steps careers-measure">
   {%- for step in careersData.steps %}
   <li class="careers-step">
@@ -51,18 +63,6 @@ jsonLd: |
   </li>
   {%- endfor %}
 </ol>
-
-<h2>Start with your question</h2>
-<p class="careers-measure">One library of tools, four ways in. Pick the question that sounds most like yours.</p>
-<div class="careers-grid careers-grid--doors">
-  {%- for door in careersData.doors %}
-  <a class="careers-card" href="/careers/{{ door.slug }}/">
-    <div class="careers-card__label">{{ door.who }}</div>
-    <div class="careers-card__q">{{ door.question }}</div>
-    <div class="careers-card__go">{{ door.label }}: start here &rarr;</div>
-  </a>
-  {%- endfor %}
-</div>
 
 <h2>Everything in one place</h2>
 <ul class="careers-more careers-measure">
