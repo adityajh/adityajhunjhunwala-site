@@ -64,14 +64,14 @@ I speak on entrepreneurial mindset, education reform, self-awareness, and buildi
   <div style="display:flex; flex-direction:column; background:var(--cream-dark); border:1px solid var(--border); border-radius:6px; overflow:hidden;">
     <img src="/images/speaking/aiccc-stage.jpg" alt="Aditya Jhunjhunwala on stage at AICCC 2026, Career Clarity in the Real World" loading="lazy" style="width:100%; display:block; aspect-ratio:3/2; object-fit:cover;">
     <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:0.4rem; padding:0.4rem 0.4rem 0;">
-      <img src="/images/speaking/aiccc-selfie.jpg" alt="Selfie with around 200 career counsellors at AICCC 2026" loading="lazy" style="width:100%; display:block; aspect-ratio:4/3; object-fit:cover; border-radius:3px; border:1px solid var(--border);">
-      <img src="/images/speaking/aiccc-venn.jpg" alt="Mentors, projects and community, on stage at AICCC 2026" loading="lazy" style="width:100%; display:block; aspect-ratio:4/3; object-fit:cover; border-radius:3px; border:1px solid var(--border);">
-      <img src="/images/speaking/aiccc-room.jpg" alt="Speaking to the room at AICCC 2026" loading="lazy" style="width:100%; display:block; aspect-ratio:4/3; object-fit:cover; border-radius:3px; border:1px solid var(--border);">
+      <img src="/images/speaking/aiccc-selfie.jpg" alt="Selfie with the room after the Career Clarity keynote, AICCC 2026" loading="lazy" style="width:100%; display:block; aspect-ratio:4/3; object-fit:cover; border-radius:3px; border:1px solid var(--border);">
+      <img src="/images/speaking/aiccc-venn.jpg" alt="Mentors, projects and community, from the Career Clarity talk" loading="lazy" style="width:100%; display:block; aspect-ratio:4/3; object-fit:cover; border-radius:3px; border:1px solid var(--border);">
+      <img src="/images/speaking/aiccc-room.jpg" alt="Giving the Career Clarity talk" loading="lazy" style="width:100%; display:block; aspect-ratio:4/3; object-fit:cover; border-radius:3px; border:1px solid var(--border);">
     </div>
     <div style="padding:1.1rem 1.3rem 1.3rem;">
-      <div style="font-size:0.7rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold); margin-bottom:0.3rem;">Keynote &middot; AICCC 2026 &middot; 8 August 2026</div>
+      <div style="font-size:0.7rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold); margin-bottom:0.3rem;">Keynote talk</div>
       <div style="font-family:var(--font-serif); font-size:1.25rem; color:var(--navy);">Career Clarity in the Real World</div>
-      <p style="font-size:0.9rem; color:var(--text-muted); margin:0.5rem 0 0; line-height:1.6;">Keynote to around 200 career counsellors at the All India Career Counsellors Conference (APCCI), Navi Mumbai. On why the degree ladder is losing its rungs, what real experience does that a credential cannot, and the counsellor's part in handing young people the ball.</p>
+      <p style="font-size:0.9rem; color:var(--text-muted); margin:0.5rem 0 0; line-height:1.6;">My talk on how a young person actually finds career clarity: not by stacking credentials, but through real work, with mentors, projects and a community around them. Why the degree ladder is losing its rungs, what real experience gives that a certificate cannot, and how the adults around a young person can hand them the ball. Most recently the keynote at AICCC 2026, to around 200 career counsellors in Navi Mumbai; also given at IC3 2025.</p>
     </div>
   </div>
 

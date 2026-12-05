@@ -626,3 +626,10 @@ p:last-child { margin-bottom: 0; }
   .work-rooms { grid-template-columns: 1fr; }
   .home-hero { padding: 3rem 0 2.5rem; }
 }
+
+/* Nav with 8 items: tighten between tablet and small desktop so it stays on one line */
+@media (min-width: 681px) and (max-width: 1000px) {
+  .site-nav__links { gap: 1rem; }
+  .site-nav__links a { font-size: 0.78rem; letter-spacing: 0.01em; }
+  .site-nav__links a.nav-subscribe { padding: 0.3rem 0.7rem; }
+}
