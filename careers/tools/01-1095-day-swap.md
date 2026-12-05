@@ -5,7 +5,7 @@ slug: "1095-day-swap"
 question: "How will you spend the next 17,520 waking hours?"
 subline: "Three years, in hours"
 stage: "Open"
-doors: ["counsellors", "parents"]
+doors: ["counsellors"]
 summary: "When a parent asks which college, change the question to how 17,520 waking hours will be spent. Class takes about a tenth of them."
 template: "/careers/templates/hours-budget.pdf"
 template_label: "The hours budget"

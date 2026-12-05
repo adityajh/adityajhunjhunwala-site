@@ -13,7 +13,7 @@ permalink: /careers/tools/
   <p class="careers-eyebrow">The library</p>
   <h1>Nine tools, in the order of a real conversation</h1>
   <p class="careers-lede">Each one runs on paper, in one sitting, with one young person, one family or a whole class. Each ends in a question the student answers, not advice they receive.</p>
-  <p>Tools marked Live have a full page and a printable A4 template. The rest are coming soon.</p>
+  <p>Tools marked Live have a full page and a printable A4 template. The rest are coming soon, with four bonus cards at the end.</p>
 </div>
 
 {%- for stage in careersData.stages %}
@@ -23,7 +23,7 @@ permalink: /careers/tools/
     <span>{{ stage.line }}</span>
   </div>
   <div class="careers-grid careers-grid--doors">
-    {%- for t in tools %}{% if t.data.stage == stage.name %}
+    {%- for t in tools %}{% if t.data.stage == stage.name and not t.data.bonus %}
     <div class="careers-card{% if t.data.status != 'live' %} careers-card--soon{% endif %}">
       <div class="careers-card__top">
         <span class="careers-card__num">{{ t.data.number }}</span>
@@ -48,6 +48,18 @@ permalink: /careers/tools/
   </div>
 </section>
 {%- endfor %}
+
+<section class="careers-stage">
+  <div class="careers-stage__head">
+    <h2>Bonus cards</h2>
+    <span>Short exercises to use alongside the tools</span>
+  </div>
+  <ul class="careers-more careers-measure">
+    {%- for t in tools %}{% if t.data.bonus %}
+    <li><strong>{{ t.data.title }}</strong> <span class="careers-pill careers-pill--soon">Coming soon</span><br>{{ t.data.summary }}</li>
+    {%- endif %}{% endfor %}
+  </ul>
+</section>
 
 <div class="careers-measure">
   <ul class="careers-more" style="margin-top:3rem;">

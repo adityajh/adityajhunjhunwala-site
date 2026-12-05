@@ -1,44 +1,79 @@
 {
   "careersData": {
     "stages": [
-      { "name": "Open", "line": "Change the question" },
-      { "name": "Understand", "line": "Start with who you are" },
-      { "name": "Map", "line": "Read the terrain" },
-      { "name": "Decide", "line": "Narrow on purpose" },
-      { "name": "Act", "line": "Make something real" }
+      {
+        "name": "Open",
+        "line": "Change the question"
+      },
+      {
+        "name": "Understand",
+        "line": "Start with who you are"
+      },
+      {
+        "name": "Map",
+        "line": "Read the terrain"
+      },
+      {
+        "name": "Decide",
+        "line": "Narrow on purpose"
+      },
+      {
+        "name": "Act",
+        "line": "Make something real"
+      }
     ],
     "steps": [
       {
         "title": "See the ground shift",
         "text": "The degree used to be the aspiration. Now it is the floor: still needed, no longer enough.",
-        "tools": [1, 2]
+        "tools": [
+          1,
+          2
+        ]
       },
       {
         "title": "Know yourself",
         "text": "By seventeen, a young person and their family already hold seventeen years of data. Start with fit, not brand: what do you want your Tuesday made of?",
-        "tools": [3, 4],
-        "extra": { "label": "Find your career archetype", "url": "/pyma/" }
+        "tools": [
+          3,
+          4
+        ],
+        "extra": {
+          "label": "Find your career archetype",
+          "url": "/pyma/"
+        }
       },
       {
         "title": "Read the terrain",
         "text": "Two questions sort any career into one of four rooms: who lets you in, and is there a seat when you get good? Each room asks you to get good at something different.",
-        "tools": [5, 6]
+        "tools": [
+          5,
+          6
+        ]
       },
       {
         "title": "Decide",
         "text": "Narrow on purpose, and keep the unit small: a 90-day experiment, not a five-year plan. Most career choices are far more reversible than a family thinks.",
-        "tools": [7, 8]
+        "tools": [
+          7,
+          8
+        ]
       },
       {
         "title": "Build",
         "text": "Real work is the curriculum. A three-year degree is 17,520 waking hours with about 1,800 in class, so the question was never time. It is direction.",
-        "tools": [9]
+        "tools": [
+          9
+        ]
       },
       {
         "title": "Hold it lightly",
         "text": "Skills expire. Learners do not. Graduation is a door in, not a door out.",
         "tools": [],
-        "extra": { "label": "Read the weekly letter", "url": "/letters/" }
+        "extra": {
+          "label": "Read the weekly letter",
+          "url": "/letters/"
+        }
       }
     ],
     "doors": [
@@ -48,14 +83,29 @@
         "who": "For students, 16 to 21",
         "question": "What should I actually do next? Am I behind?",
         "intro": "You are not behind, and you are rarely the problem. Start small: find out what you are like, then make something real in the next 30 days.",
-        "first": { "title": "Find your career archetype", "line": "Stop picking a career. Start seeing yourself. A short tool you run on your own phone.", "url": "/pyma/" },
-        "order": ["five-colours-of-work", "30-day-proof-sprint"],
+        "first": {
+          "title": "Find your career archetype",
+          "line": "Stop picking a career. Start seeing yourself. A short tool you run on your own phone.",
+          "url": "/pyma/"
+        },
+        "order": [
+          "five-colours-of-work",
+          "30-day-proof-sprint"
+        ],
         "next": {
           "title": "Try one tool this week",
           "text": "Pick one and do it before Sunday. Then come and tell me how it went on Instagram.",
           "links": [
-            { "label": "Start the 30-day proof sprint", "url": "/careers/tools/30-day-proof-sprint/", "style": "primary" },
-            { "label": "Follow @playful_ceo on Instagram", "url": "INSTAGRAM", "style": "ghost" }
+            {
+              "label": "Start the 30-day proof sprint",
+              "url": "/careers/tools/30-day-proof-sprint/",
+              "style": "primary"
+            },
+            {
+              "label": "Follow @playful_ceo on Instagram",
+              "url": "INSTAGRAM",
+              "style": "ghost"
+            }
           ]
         }
       },
@@ -65,13 +115,25 @@
         "who": "For parents",
         "question": "Am I steering my child right, without pushing?",
         "intro": "You already know more about your child than any test will tell you. These tools turn what you know into a conversation, not a lecture.",
-        "order": ["seventeen-years-of-data", "1095-day-swap", "six-questions"],
+        "order": [
+          "seventeen-years-of-data",
+          "family-conversation-card",
+          "six-questions"
+        ],
         "next": {
           "title": "Keep the conversation going",
           "text": "I write a letter every week for parents and young people. The book goes deeper, for the parent trying to help without getting in the way.",
           "links": [
-            { "label": "Get the weekly letter", "url": "/subscribe/", "style": "primary" },
-            { "label": "Read the book", "url": "/books/", "style": "ghost" }
+            {
+              "label": "Get the weekly letter",
+              "url": "/subscribe/",
+              "style": "primary"
+            },
+            {
+              "label": "Read the book",
+              "url": "/books/",
+              "style": "ghost"
+            }
           ]
         }
       },
@@ -81,12 +143,20 @@
         "who": "For teachers, principals and faculty",
         "question": "How do I bring this into a class or a staff room?",
         "intro": "None of these needs a new period on the timetable. Each runs on paper, in one sitting, with a whole class or a staff room.",
-        "order": ["get-the-vanilla-right", "three-pathways", "30-day-proof-sprint"],
+        "order": [
+          "get-the-vanilla-right",
+          "three-layers-of-skill",
+          "30-day-proof-sprint"
+        ],
         "next": {
           "title": "Bring it to your school",
           "text": "I run sessions for students and workshops for staff rooms, using these same tools.",
           "links": [
-            { "label": "Invite me for a session or workshop", "url": "/speaking/", "style": "primary" }
+            {
+              "label": "Invite me for a session or workshop",
+              "url": "/speaking/",
+              "style": "primary"
+            }
           ]
         }
       },
@@ -96,12 +166,20 @@
         "who": "For career counsellors",
         "question": "What do I say when a family asks which college?",
         "intro": "Rankings and college lists answer the old question. These tools answer the new one: in three years, what will this young person be able to do?",
-        "order": ["1095-day-swap", "thaali-map", "decision-funnel"],
+        "order": [
+          "1095-day-swap",
+          "thaali-map",
+          "decision-funnel"
+        ],
         "next": {
           "title": "Use them live with me",
           "text": "I run free live sessions for counsellors and educators, working these tools on real, anonymised student cases.",
           "links": [
-            { "label": "See the live sessions", "url": "/counsellors/webinar/", "style": "primary" }
+            {
+              "label": "See the live sessions",
+              "url": "/counsellors/webinar/",
+              "style": "primary"
+            }
           ]
         }
       }

@@ -44,7 +44,7 @@ eleventyComputed:
       <a class="careers-card" href="/careers/tools/{{ t.data.slug }}/">
         <div class="careers-card__num">{{ loop.index + offset }}</div>
         <div class="careers-card__body">
-          <div class="careers-card__label">Tool {{ t.data.number }} &middot; {{ t.data.stage }}</div>
+          <div class="careers-card__label">{% if t.data.bonus %}Bonus card{% else %}Tool {{ t.data.number }}{% endif %} &middot; {{ t.data.stage }}</div>
           <div class="careers-card__title">{{ t.data.title }}</div>
           <p><strong>{{ t.data.question }}</strong> {{ t.data.summary }}</p>
           <div class="careers-card__go">Use this tool &rarr;</div>
@@ -54,9 +54,9 @@ eleventyComputed:
       <div class="careers-card careers-card--soon">
         <div class="careers-card__num">{{ loop.index + offset }}</div>
         <div class="careers-card__body">
-          <div class="careers-card__label">Tool {{ t.data.number }} &middot; {{ t.data.stage }}</div>
+          <div class="careers-card__label">{% if t.data.bonus %}Bonus card{% else %}Tool {{ t.data.number }}{% endif %} &middot; {{ t.data.stage }}</div>
           <div class="careers-card__title">{{ t.data.title }} <span class="careers-pill careers-pill--soon">Coming soon</span></div>
-          <p><strong>{{ t.data.question }}</strong></p>
+          <p>{% if t.data.question %}<strong>{{ t.data.question }}</strong>{% else %}{{ t.data.summary }}{% endif %}</p>
         </div>
       </div>
       {%- endif %}
