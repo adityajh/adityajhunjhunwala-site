@@ -11,9 +11,9 @@ permalink: /about/
 
 **IIM Ahmedabad. Building India's first Working BBA. Author. TEDx Speaker.**
 
-<img src="/images/adi-stage.jpg" alt="Aditya Jhunjhunwala speaking on stage" style="width:100%; display:block; aspect-ratio:3/2; object-fit:cover; border-radius:6px; margin:1.75rem 0 0.5rem;">
+<img src="/images/adi-stage.jpg" alt="Aditya Jhunjhunwala speaking on stage" style="width:100%; height:auto; display:block; border-radius:6px; margin:1.75rem 0 0.5rem;">
 
-<p style="margin:0.5rem 0 0;"><a href="/files/aditya-jhunjhunwala-bio.pdf" class="btn btn-ghost" download>Download my one-page bio (PDF)</a></p>
+<p style="margin:0.75rem 0 1.5rem;"><a href="/files/aditya-jhunjhunwala-bio.pdf" class="btn btn-ghost" download>Download my one-page bio (PDF)</a></p>
 
 ---
 
