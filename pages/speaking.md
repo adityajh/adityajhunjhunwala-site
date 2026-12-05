@@ -24,6 +24,28 @@ jsonLd: |
 
 I speak on entrepreneurial mindset, education reform, self-awareness, and building a body of work. Audiences include students, founders, corporate teams, and educators.
 
+## Topics I speak on
+
+<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr)); gap:1.25rem; margin:1.5rem 0 1.25rem;">
+  <div style="background:var(--cream-dark); border:1px solid var(--border); border-radius:6px; padding:1.2rem 1.35rem 1.3rem;">
+    <div style="font-size:0.7rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.35rem;">Talk 1</div>
+    <div style="font-family:var(--font-serif); font-size:1.2rem; color:var(--navy); line-height:1.2;">When AI can do the homework, what is school for?</div>
+    <p style="font-size:0.9rem; color:var(--text-muted); margin:0.6rem 0 0; line-height:1.6;">AI now does the recall, the format and the first draft. What it cannot do is want something, choose between two good options, or sit across a table from another human being. So school must now teach clarity of thought, judgment under real trade-offs, and joy and decisiveness instead of fear.</p>
+  </div>
+  <div style="background:var(--cream-dark); border:1px solid var(--border); border-radius:6px; padding:1.2rem 1.35rem 1.3rem;">
+    <div style="font-size:0.7rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.35rem;">Talk 2</div>
+    <div style="font-family:var(--font-serif); font-size:1.2rem; color:var(--navy); line-height:1.2;">Career clarity in the age of AI: build a body of work, not a resume</div>
+    <p style="font-size:0.9rem; color:var(--text-muted); margin:0.6rem 0 0; line-height:1.6;">When AI can produce every credential-shaped output, marks and degrees stop separating young people; evidence of real work and self-knowledge do. How a documented body of work becomes the new yardstick, and a practical way for students, teachers and parents to start one this year.</p>
+  </div>
+  <div style="background:var(--cream-dark); border:1px solid var(--border); border-radius:6px; padding:1.2rem 1.35rem 1.3rem;">
+    <div style="font-size:0.7rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.35rem;">Talk 3</div>
+    <div style="font-family:var(--font-serif); font-size:1.2rem; color:var(--navy); line-height:1.2;">The entrepreneurial mindset is not just for founders</div>
+    <p style="font-size:0.9rem; color:var(--text-muted); margin:0.6rem 0 0; line-height:1.6;">Entrepreneurship is a way of seeing, not a job title: spotting a problem, owning the outcome, acting without waiting for permission, and getting up after a failure. Why every student, teacher and professional now needs it, and how schools can build it through real projects rather than lectures.</p>
+  </div>
+</div>
+
+<p><a href="/files/aditya-jhunjhunwala-bio.pdf" class="btn btn-primary" download>Download my one-page bio (PDF)</a> &nbsp; <a href="/connect/" class="btn btn-ghost">Set up a chat</a></p>
+
 ---
 
 ## TEDx Talks
@@ -89,7 +111,6 @@ I speak on entrepreneurial mindset, education reform, self-awareness, and buildi
 
 I have spoken at and run workshops for schools and colleges across India, the Bohra community leadership forum (300+ leaders in Mumbai), MCCIA Pune, YI (Young Indians), IIM-A new entrant programs, Symbiosis, NGOs, and corporate leadership teams. I have also received an Education Innovation award in Bangalore.
 
-Topics include entrepreneurial mindset, building a body of work, education reform, self-awareness for founders, and leadership culture.
 
 ---
 
@@ -146,6 +167,18 @@ Topics include entrepreneurial mindset, building a body of work, education refor
 A few of the rooms the work has reached, schools and colleges across India, founder forums, leadership teams, and community gatherings.
 
 <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(220px,1fr)); gap:1.25rem; margin:2rem 0;">
+  <figure style="margin:0;">
+    <img src="/images/speaking/mccia-fellows-2026.jpg" alt="Lunch with the 2026 MCCIA Youth Fellows, Pune" loading="lazy" style="width:100%; display:block; aspect-ratio:4/3; object-fit:cover; border-radius:4px; border:1px solid var(--border);">
+    <figcaption style="font-size:0.8rem; color:var(--text-muted); margin-top:0.4rem; line-height:1.4;">Lunch with the 2026 MCCIA Youth Fellows, Pune</figcaption>
+  </figure>
+  <figure style="margin:0;">
+    <img src="/images/speaking/ai-for-founders-2026.jpg" alt="Hosting AI for Founders at Let's Enterprise, Pune, June 2026" loading="lazy" style="width:100%; display:block; aspect-ratio:4/3; object-fit:cover; border-radius:4px; border:1px solid var(--border);">
+    <figcaption style="font-size:0.8rem; color:var(--text-muted); margin-top:0.4rem; line-height:1.4;">Hosting AI for Founders at Let's Enterprise, Pune, June 2026</figcaption>
+  </figure>
+  <figure style="margin:0;">
+    <img src="/images/speaking/mccia-fellows-2025.jpg" alt="Lunch with the 2025 MCCIA Youth Fellows, Pune" loading="lazy" style="width:100%; display:block; aspect-ratio:4/3; object-fit:cover; border-radius:4px; border:1px solid var(--border);">
+    <figcaption style="font-size:0.8rem; color:var(--text-muted); margin-top:0.4rem; line-height:1.4;">Lunch with the 2025 MCCIA Youth Fellows, Pune</figcaption>
+  </figure>
   <figure style="margin:0;">
     <img src="/images/speaking/speaking-01.jpg" alt="Speaking to 10th graders about setting goals" loading="lazy" style="width:100%; display:block; aspect-ratio:4/3; object-fit:cover; border-radius:4px; border:1px solid var(--border);">
     <figcaption style="font-size:0.8rem; color:var(--text-muted); margin-top:0.4rem; line-height:1.4;">Speaking to 10th graders about setting goals</figcaption>
