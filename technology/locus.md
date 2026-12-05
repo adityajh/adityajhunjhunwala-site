@@ -13,5 +13,6 @@ url: ""
 pushed: "2026-12-04"
 image: "/images/technology/locus.jpg"
 order: 2
+credit: "Sharjeel and Anu"
 permalink: false
 ---

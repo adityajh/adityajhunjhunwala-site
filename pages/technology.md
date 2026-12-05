@@ -26,6 +26,7 @@ I build the tools the work needs. Some are full apps with a live URL, some are w
     </div>
     <div style="font-family:var(--font-serif); font-size:1.25rem; color:var(--navy); line-height:1.15;">{{ t.data.title }}</div>
     <p style="font-size:0.88rem; color:var(--text-muted); margin:0.6rem 0 0.9rem; line-height:1.55; flex:1;">{{ t.data.summary }}</p>
+    {% if t.data.credit %}<p style="font-size:0.78rem; color:var(--navy); margin:-0.3rem 0 0.8rem;">Co-developed with {{ t.data.credit }}</p>{% endif %}
     {% if t.data.stack and t.data.stack.length %}<div style="font-size:0.72rem; color:var(--text-muted); margin-bottom:0.8rem;">{% for s in t.data.stack %}<span style="background:var(--cream); border:1px solid var(--border); border-radius:4px; padding:0.1rem 0.4rem; margin-right:0.3rem;">{{ s }}</span>{% endfor %}</div>{% endif %}
     <div style="display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center; font-size:0.8rem; margin-top:auto;">
       {% if t.data.links and t.data.links.length %}{% for l in t.data.links %}<a href="{{ l.url }}" target="_blank" rel="noopener" style="font-weight:600; color:var(--teal);">{{ l.label }} &rarr;</a>{% endfor %}{% elif t.data.url %}<a href="{{ t.data.url }}" target="_blank" rel="noopener" style="font-weight:600; color:var(--teal);">Live &rarr;</a>{% endif %}

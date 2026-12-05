@@ -13,5 +13,6 @@ url: ""
 pushed: "2026-05-11"
 image: "/images/technology/le-whatsapp-engine.jpg"
 order: 6
+credit: "Jay"
 permalink: false
 ---

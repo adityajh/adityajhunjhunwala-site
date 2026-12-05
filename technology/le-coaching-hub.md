@@ -13,5 +13,6 @@ url: ""
 pushed: "2026-12-04"
 image: "/images/technology/le-coaching-hub.jpg"
 order: 17
+credit: "Anu"
 permalink: false
 ---

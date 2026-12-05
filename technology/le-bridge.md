@@ -13,5 +13,6 @@ url: ""
 pushed: "2026-12-04"
 image: "/images/technology/le-bridge.jpg"
 order: 1
+credit: "Sharjeel and Anu"
 permalink: false
 ---
