@@ -32,8 +32,9 @@ Caricatures, paintings and alla prima oil work. More than 200 pieces over twenty
 <div class="art-wall">
 {%- for p in art %}
   <button class="art-piece" data-i="{{ loop.index0 }}" aria-label="Open {{ p.title or 'artwork' }}">
-    <img src="{{ p.thumb }}" alt="{{ p.title or 'Artwork by Aditya Jhunjhunwala' }}{% if p.medium %}, {{ p.medium }}{% endif %}" width="{{ p.w }}" height="{{ p.h }}" loading="lazy">
-    {% if p.title %}<div class="art-cap"><b>{{ p.title }}</b>{% if p.year or p.medium %}<br>{{ [p.year, p.medium] | select | join(" · ") }}{% endif %}</div>{% endif %}
+    <img src="{{ p.thumb }}" alt="{{ p.title or 'Artwork by Aditya Jhunjhunwala' }}{% if p.when %}, {{ p.when }}{% endif %}{% if p.medium %}, {{ p.medium }}{% endif %}" width="{{ p.w }}" height="{{ p.h }}" loading="lazy">
+    {%- set meta = [p.when or p.year, p.medium] | select | join(" · ") %}
+    {% if p.title or meta %}<div class="art-cap">{% if p.title %}<b>{{ p.title }}</b><br>{% endif %}{{ meta }}</div>{% endif %}
   </button>
 {%- endfor %}
 </div>
@@ -52,7 +53,7 @@ Caricatures, paintings and alla prima oil work. More than 200 pieces over twenty
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function show(k){ i = (k + A.length) % A.length; var p = A[i];
     img.src = p.src; img.alt = p.title || 'Artwork';
-    var meta = [p.year, p.medium].filter(Boolean).join(' · ');
+    var meta = [p.when || p.year, p.medium].filter(Boolean).join(' · ');
     cap.innerHTML = (p.title ? '<b>' + esc(p.title) + '</b>' : '') + (meta ? '<br>' + esc(meta) : '');
     n.textContent = (i + 1) + ' / ' + A.length;
     var nx = new Image(); nx.src = A[(i + 1) % A.length].src; }
