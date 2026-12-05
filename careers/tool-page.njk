@@ -1,0 +1,62 @@
+---
+layout: base.njk
+pagination:
+  data: collections.careerToolsLive
+  size: 1
+  alias: tool
+permalink: "/careers/tools/{{ tool.data.slug }}/"
+eleventyComputed:
+  title: "{{ tool.data.title }}: {{ tool.data.question }}"
+  description: "{{ tool.data.summary }}"
+---
+<link rel="stylesheet" href="/css/careers.css">
+{%- set tools = collections.careerTools %}
+{%- set t = tool.data %}
+<div class="page-wrap careers careers-tool" data-pagefind-body>
+  <p class="careers-crumb"><a href="/careers/">Career clarity</a> / <a href="/careers/tools/">Tool library</a> / Tool {{ t.number }}</p>
+  <span class="gold-rule"></span>
+  <p class="careers-eyebrow">Tool {{ t.number }} &middot; {{ t.stage }} &middot; {{ t.title }}</p>
+  <h1>{{ t.question }}</h1>
+  <p class="careers-tool__sub">{{ t.summary }}</p>
+  <p class="careers-tool__doors">Made for:
+    {%- set ds = [] %}{% for d in careersData.doors %}{% if d.slug in t.doors %}{% set _x = ds.push('<a href="/careers/' + d.slug + '/">' + d.label + '</a>') %}{% endif %}{% endfor %} {{ ds | join(', ') | safe }}.
+    Works for anyone a young person asks, "What should I do next?"</p>
+
+  <div class="prose">
+    {{ tool.templateContent | safe }}
+  </div>
+
+  {%- if t.template %}
+  <div class="careers-template">
+    <h2>Print it</h2>
+    <p>{{ t.template_label }}. One A4 page, free to print and use with any young person or family. There is a line on it for your name, so you can hand it over as your own.</p>
+    <a class="btn btn-primary" href="{{ t.template }}" download>Download the template (PDF)</a>
+  </div>
+  {%- endif %}
+
+  {%- if t.sources.length %}
+  <h2 style="margin-top:3rem; font-size:1.5rem;">Sources</h2>
+  <ul class="careers-sources">
+    {%- for s in t.sources %}
+    <li>{% if s.url %}<a href="{{ s.url }}" rel="noopener">{{ s.label }}</a>{% else %}{{ s.label }}{% endif %}</li>
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+
+  <h2 style="margin-top:3rem;">Go further</h2>
+  <ul class="careers-more">
+    {%- for o in tools %}
+      {%- if o.data.number == t.number - 1 or o.data.number == t.number + 1 %}
+      <li>
+        <span class="careers-card__label" style="display:block;">{{ "Before this" if o.data.number < t.number else "After this" }}: tool {{ o.data.number }}</span>
+        {%- if o.data.status == "live" %}
+        <a href="/careers/tools/{{ o.data.slug }}/">{{ o.data.title }} &rarr;</a><br>{{ o.data.question }}
+        {%- else %}
+        <strong>{{ o.data.title }}</strong> <span class="careers-pill careers-pill--soon">Coming soon</span><br>{{ o.data.question }}
+        {%- endif %}
+      </li>
+      {%- endif %}
+    {%- endfor %}
+    <li><a href="/careers/tools/">All nine tools in the library &rarr;</a></li>
+  </ul>
+</div>

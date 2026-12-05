@@ -1,0 +1,78 @@
+---
+layout: base.njk
+pagination:
+  data: careersData.doors
+  size: 1
+  alias: door
+permalink: "/careers/{{ door.slug }}/"
+eleventyComputed:
+  title: "Careers for {{ door.label | lower }}"
+  description: "{{ door.question }} {{ door.intro }}"
+---
+<link rel="stylesheet" href="/css/careers.css">
+{%- set tools = collections.careerTools %}
+{#- Tools named in this door's order first, then any other tool tagged with this door, by number. -#}
+{%- set ordered = [] %}
+{%- for slug in door.order %}{% for t in tools %}{% if t.data.slug == slug %}{% set _x = ordered.push(t) %}{% endif %}{% endfor %}{% endfor %}
+{%- for t in tools %}{% if door.slug in t.data.doors and not (t.data.slug in door.order) %}{% set _x = ordered.push(t) %}{% endif %}{% endfor %}
+<div class="page-wrap page-wrap--wide careers" data-pagefind-body>
+<div class="careers-measure">
+  <p class="careers-crumb"><a href="/careers/">Career clarity</a> / {{ door.label }}</p>
+  <span class="gold-rule"></span>
+  <p class="careers-eyebrow">{{ door.who }}</p>
+  <h1>{{ door.question }}</h1>
+  <p class="careers-lede">{{ door.intro }}</p>
+
+  <h2>Your tools, in order</h2>
+  <ol class="careers-list">
+    {%- set offset = 1 if door.first else 0 %}
+    {%- if door.first %}
+    <li>
+      <a class="careers-card" href="{{ door.first.url }}">
+        <div class="careers-card__num">1</div>
+        <div class="careers-card__body">
+          <div class="careers-card__title">{{ door.first.title }}</div>
+          <p>{{ door.first.line }}</p>
+          <div class="careers-card__go">Try it &rarr;</div>
+        </div>
+      </a>
+    </li>
+    {%- endif %}
+    {%- for t in ordered %}
+    <li>
+      {%- if t.data.status == "live" %}
+      <a class="careers-card" href="/careers/tools/{{ t.data.slug }}/">
+        <div class="careers-card__num">{{ loop.index + offset }}</div>
+        <div class="careers-card__body">
+          <div class="careers-card__label">Tool {{ t.data.number }} &middot; {{ t.data.stage }}</div>
+          <div class="careers-card__title">{{ t.data.title }}</div>
+          <p><strong>{{ t.data.question }}</strong> {{ t.data.summary }}</p>
+          <div class="careers-card__go">Use this tool &rarr;</div>
+        </div>
+      </a>
+      {%- else %}
+      <div class="careers-card careers-card--soon">
+        <div class="careers-card__num">{{ loop.index + offset }}</div>
+        <div class="careers-card__body">
+          <div class="careers-card__label">Tool {{ t.data.number }} &middot; {{ t.data.stage }}</div>
+          <div class="careers-card__title">{{ t.data.title }} <span class="careers-pill careers-pill--soon">Coming soon</span></div>
+          <p><strong>{{ t.data.question }}</strong></p>
+        </div>
+      </div>
+      {%- endif %}
+    </li>
+    {%- endfor %}
+  </ol>
+
+  <p><a href="/careers/tools/">See all nine tools in the library &rarr;</a></p>
+
+  <div class="careers-next">
+    <p class="careers-eyebrow" style="color:var(--teal-light);">Next step</p>
+    <h2>{{ door.next.title }}</h2>
+    <p>{{ door.next.text }}</p>
+    {%- for l in door.next.links %}
+    <a class="btn {{ 'btn-primary' if l.style == 'primary' else 'btn-ghost' }}" href="{{ site.social.instagram if l.url == 'INSTAGRAM' else l.url }}"{% if l.url == 'INSTAGRAM' %} rel="noopener"{% endif %}>{{ l.label }}</a>
+    {%- endfor %}
+  </div>
+</div>
+</div>

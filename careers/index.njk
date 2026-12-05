@@ -1,0 +1,76 @@
+---
+layout: base.njk
+title: "Career clarity"
+description: "Free career tools for students, parents, educators and counsellors. Real work and self-knowledge, not credentials, decide what a young person does next."
+permalink: /careers/
+jsonLd: |
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Career clarity",
+    "url": "https://www.adityajhunjhunwala.com/careers/",
+    "description": "Free career tools for students, parents, educators and counsellors, in six steps.",
+    "author": { "@type": "Person", "name": "Aditya Jhunjhunwala", "url": "https://www.adityajhunjhunwala.com" }
+  }
+---
+<link rel="stylesheet" href="/css/careers.css">
+{%- set tools = collections.careerTools %}
+<div class="page-wrap page-wrap--wide careers" data-pagefind-body>
+<span class="gold-rule"></span>
+
+<div class="careers-measure">
+  <p class="careers-eyebrow">Careers</p>
+  <h1>Career clarity</h1>
+  <p class="careers-lede">A credential will not tell a young person what to do next. Real work and honest self-knowledge will, and these tools help with both.</p>
+  <p>A career is not picked once. It is built in order, in six steps. Most of the worry comes from jumping straight to step four, picking a career, without the three before it. Every tool here is free to use and print.</p>
+</div>
+
+<h2 class="careers-measure">Six steps, in order</h2>
+<ol class="careers-steps careers-measure">
+  {%- for step in careersData.steps %}
+  <li class="careers-step">
+    <div class="careers-step__num">{{ loop.index }}</div>
+    <div>
+      <h3 class="careers-step__title">{{ step.title }}</h3>
+      <p>{{ step.text }}</p>
+      {%- if step.tools.length or step.extra %}
+      <div class="careers-step__tools">
+        {%- for n in step.tools %}{% for t in tools %}{% if t.data.number == n %}
+          {%- if t.data.status == "live" %}
+          <a href="/careers/tools/{{ t.data.slug }}/">{{ t.data.number }}. {{ t.data.title }}</a>
+          {%- else %}
+          <span class="careers-step__soon">{{ t.data.number }}. {{ t.data.title }} <span class="careers-pill careers-pill--soon">Coming soon</span></span>
+          {%- endif %}
+        {%- endif %}{% endfor %}{% endfor %}
+        {%- if step.extra %}
+          <a href="{{ step.extra.url }}">{{ step.extra.label }}</a>
+        {%- endif %}
+      </div>
+      {%- endif %}
+    </div>
+  </li>
+  {%- endfor %}
+</ol>
+
+<h2>Start with your question</h2>
+<p class="careers-measure">One library of tools, four ways in. Pick the question that sounds most like yours.</p>
+<div class="careers-grid careers-grid--doors">
+  {%- for door in careersData.doors %}
+  <a class="careers-card" href="/careers/{{ door.slug }}/">
+    <div class="careers-card__label">{{ door.who }}</div>
+    <div class="careers-card__q">{{ door.question }}</div>
+    <div class="careers-card__go">{{ door.label }}: start here &rarr;</div>
+  </a>
+  {%- endfor %}
+</div>
+
+<h2>Everything in one place</h2>
+<ul class="careers-more careers-measure">
+  <li><a href="/careers/tools/">The full tool library &rarr;</a><br>All nine tools, grouped by stage, with printable templates.</li>
+  <li><a href="/pyma/">The career archetype tool &rarr;</a><br>A short tool a young person runs on their own phone.</li>
+  <li><a href="/counsellors/webinar/">Free live sessions for counsellors and educators &rarr;</a><br>Two tools at a time, worked live on real, anonymised student cases.</li>
+</ul>
+
+<p class="careers-measure" style="margin-top:2.5rem;">Where these tools were built: twelve years of conversations with young people and their families, most of them at <a href="https://www.letsenterprise.in" rel="noopener">Let's Enterprise</a> in Pune. Every tool here has been used live, with students, parents, schools or counsellors.</p>
+
+</div>

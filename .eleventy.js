@@ -13,6 +13,7 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy("files");
   eleventyConfig.addPassthroughCopy("pyma");
   eleventyConfig.addPassthroughCopy("counsellors");
+  eleventyConfig.addPassthroughCopy("careers/templates");
   eleventyConfig.addPassthroughCopy("favicon.ico");
   eleventyConfig.addPassthroughCopy("favicon.svg");
   eleventyConfig.addPassthroughCopy("apple-touch-icon.png");
@@ -120,6 +121,19 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addCollection("technology", (collectionApi) => {
     return collectionApi.getFilteredByGlob("technology/*.md")
       .sort((a, b) => (a.data.order || 0) - (b.data.order || 0));
+  });
+
+  // Careers tool library: one Markdown file per tool in careers/tools/, tag careerTool, sorted by number
+  eleventyConfig.addCollection("careerTools", (collectionApi) => {
+    return collectionApi.getFilteredByTag("careerTool")
+      .sort((a, b) => (a.data.number || 0) - (b.data.number || 0));
+  });
+
+  // Careers tools that get a full page (status: live)
+  eleventyConfig.addCollection("careerToolsLive", (collectionApi) => {
+    return collectionApi.getFilteredByTag("careerTool")
+      .filter((item) => item.data.status === "live")
+      .sort((a, b) => (a.data.number || 0) - (b.data.number || 0));
   });
 
   // All tags across letters

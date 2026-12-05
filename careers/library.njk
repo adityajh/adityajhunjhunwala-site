@@ -1,0 +1,58 @@
+---
+layout: base.njk
+title: "Career tool library"
+description: "All nine career tools, grouped by stage: Open, Understand, Map, Decide, Act. Free to use and print, for students, parents, educators and counsellors."
+permalink: /careers/tools/
+---
+<link rel="stylesheet" href="/css/careers.css">
+{%- set tools = collections.careerTools %}
+<div class="page-wrap page-wrap--wide careers" data-pagefind-body>
+<div class="careers-measure">
+  <p class="careers-crumb"><a href="/careers/">Career clarity</a> / Tool library</p>
+  <span class="gold-rule"></span>
+  <p class="careers-eyebrow">The library</p>
+  <h1>Nine tools, in the order of a real conversation</h1>
+  <p class="careers-lede">Each one runs on paper, in one sitting, with one young person, one family or a whole class. Each ends in a question the student answers, not advice they receive.</p>
+  <p>Tools marked Live have a full page and a printable A4 template. The rest are coming soon.</p>
+</div>
+
+{%- for stage in careersData.stages %}
+<section class="careers-stage">
+  <div class="careers-stage__head">
+    <h2>{{ stage.name }}</h2>
+    <span>{{ stage.line }}</span>
+  </div>
+  <div class="careers-grid careers-grid--doors">
+    {%- for t in tools %}{% if t.data.stage == stage.name %}
+    <div class="careers-card{% if t.data.status != 'live' %} careers-card--soon{% endif %}">
+      <div class="careers-card__top">
+        <span class="careers-card__num">{{ t.data.number }}</span>
+        {%- if t.data.status == "live" %}
+        <span class="careers-pill careers-pill--live">Live</span>
+        {%- else %}
+        <span class="careers-pill careers-pill--soon">Coming soon</span>
+        {%- endif %}
+      </div>
+      <div class="careers-card__title">
+        {%- if t.data.status == "live" %}<a href="/careers/tools/{{ t.data.slug }}/">{{ t.data.title }}</a>{% else %}{{ t.data.title }}{% endif %}
+      </div>
+      <p><strong>{{ t.data.question }}</strong></p>
+      <div class="careers-card__meta">For:
+        {%- set ds = [] %}{% for d in careersData.doors %}{% if d.slug in t.data.doors %}{% set _x = ds.push('<a href="/careers/' + d.slug + '/">' + d.label + '</a>') %}{% endif %}{% endfor %} {{ ds | join(', ') | safe }}
+      </div>
+      {%- if t.data.status == "live" %}
+      <a class="careers-card__go" href="/careers/tools/{{ t.data.slug }}/">Open the tool &rarr;</a>
+      {%- endif %}
+    </div>
+    {%- endif %}{% endfor %}
+  </div>
+</section>
+{%- endfor %}
+
+<div class="careers-measure">
+  <ul class="careers-more" style="margin-top:3rem;">
+    <li><a href="/careers/">Back to Career clarity &rarr;</a><br>The six steps, and the four ways in.</li>
+    <li><a href="/pyma/">The career archetype tool &rarr;</a><br>A short tool a young person runs on their own phone.</li>
+  </ul>
+</div>
+</div>
