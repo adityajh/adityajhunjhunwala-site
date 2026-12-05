@@ -5,7 +5,7 @@ slug: "tech-locus"
 type: "app"
 category: "Let's Enterprise"
 status: "internal"
-summary: "The student side of the Working BBA. Students sign in to see their own journey ledger, keep moments as evidence, rate themselves against each module's competencies and answer a daily card. It also runs as an Android and iPhone app."
+summary: "The daily app for the Working BBA, for students and facilitators. Students see their own journey ledger, keep moments as evidence, rate themselves against each module and answer a daily card; facilitators see who needs them. Runs on Android and iPhone too."
 stack: ["JavaScript", "Expo"]
 repo: "https://github.com/adityajh/le-student-home"
 repo_public: false

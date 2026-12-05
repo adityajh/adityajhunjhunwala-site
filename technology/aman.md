@@ -9,7 +9,7 @@ summary: "Practice management for solo counsellors, formerly Aman. A short check
 stack: ["TypeScript"]
 repo: "https://github.com/adityajh/aman"
 repo_public: true
-url: "https://aman-ashen.vercel.app"
+url: "https://deepen.health"
 pushed: "2026-11-24"
 image: "/images/technology/aman.jpg"
 order: 23
