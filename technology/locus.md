@@ -5,12 +5,12 @@ slug: "tech-locus"
 type: "app"
 category: "Let's Enterprise"
 status: "internal"
-summary: "The phone app students and facilitators actually open each day. A daily card, check-ins and their own view of the programme, wired to LE Bridge underneath."
-stack: ["TypeScript"]
-repo: ""
+summary: "The student side of the Working BBA. Students sign in to see their own journey ledger, keep moments as evidence, rate themselves against each module's competencies and answer a daily card. It also runs as an Android and iPhone app."
+stack: ["JavaScript", "Expo"]
+repo: "https://github.com/adityajh/le-student-home"
 repo_public: false
 url: ""
-pushed: "2026-11-23"
+pushed: "2026-12-04"
 image: "/images/technology/locus.jpg"
 order: 2
 permalink: false

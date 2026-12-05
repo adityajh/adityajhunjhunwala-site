@@ -5,12 +5,12 @@ slug: "tech-suno"
 type: "app"
 category: "Products"
 status: "live"
-summary: "Record a session, get back a clean transcript and notes. Built for Indian voices and languages, with Sarvam doing the listening."
-stack: ["TypeScript", "Sarvam"]
-repo: ""
+summary: "I record a meeting or a session and Suno pulls out the decisions, action items and open questions, each with a verbatim quote. Search answers with the exact second in the audio. Sarvam does the transcription, so Indian languages work."
+stack: ["TypeScript", "Expo", "Python", "Postgres"]
+repo: "https://github.com/adityajh/suno"
 repo_public: false
 url: "https://suno.thesecondbrain.in"
-pushed: "2026-11-10"
+pushed: "2026-12-05"
 image: "/images/technology/suno.jpg"
 order: 22
 permalink: false

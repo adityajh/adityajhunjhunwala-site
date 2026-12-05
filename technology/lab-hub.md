@@ -7,10 +7,10 @@ category: "Content systems"
 status: "internal"
 summary: "A private hub where my agents publish their dashboards, reports and experiments as cards. Any agent can post a page; the notes stay canonical in my vault and sync across."
 stack: ["Node", "VPS"]
-repo: ""
+repo: "https://github.com/adityajh/playful_scratchpad"
 repo_public: false
 url: ""
-pushed: "2026-09-30"
+pushed: "2026-11-29"
 image: "/images/technology/lab-hub.jpg"
 order: 43
 permalink: false

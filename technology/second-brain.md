@@ -11,7 +11,7 @@ repo: ""
 repo_public: false
 url: ""
 pushed: "2026-12-05"
-image: ""
+image: "/images/technology/second-brain.jpg"
 order: 60
 permalink: false
 ---
