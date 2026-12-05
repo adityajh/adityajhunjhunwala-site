@@ -4,12 +4,12 @@ title: "LE Workshops"
 slug: "tech-workshops"
 type: "system"
 category: "Let's Enterprise"
-status: "internal"
-summary: "A monorepo of self-contained interactive student workshops, each with its own web app and offline materials."
-stack: ["JavaScript"]
+status: "live"
+summary: "Navigate. Communicate. Deliver.: a 90-minute workbook for Year 1 apprentices on professional communication, from tough interview questions to managing up. Students fill it in on screen or print it, and answers land in a Google Sheet through n8n."
+stack: ["Next.js", "n8n"]
 repo: "https://github.com/adityajh/Workshops"
 repo_public: true
-url: ""
+url: "https://workshops-mocha.vercel.app"
 pushed: "2026-04-23"
 image: "/images/technology/workshops.jpg"
 order: 13
