@@ -12,6 +12,7 @@ const AUDIENCES = {
   pyma:      "e7dfca31-3954-48ed-bfae-84e88f62115b", // Magnet: PYMA (career archetype session)
   "counsellor-webinar-2026-12-16": "6c7c5d80-3b4e-4cb4-951e-618af23d4987", // Webinar: Change the question (16 Dec 2026), /counsellors/webinar
   "counsellor-webinar-2026-12-12": "6c7c5d80-3b4e-4cb4-951e-618af23d4987", // old key: a page cached before the move to 16 Dec
+  "counsellor-worksheets": "29c5cd2b-37f3-4944-956f-0cccc2d93758", // Magnet: counsellor worksheets, /counsellors/worksheets (name-stamped PDFs)
 };
 
 // Webinar registrations: Resend audience (for the reminder and follow-up mails), the outreach CRM
@@ -28,6 +29,17 @@ const WEBINARS = {
 };
 // A page cached before the move still posts the old key: treat it as the 16 Dec session.
 WEBINARS["counsellor-webinar-2026-12-12"] = WEBINARS["counsellor-webinar-2026-12-16"];
+
+// Downloads that capture a counsellor: same CRM path and notification as the webinar, no confirmation
+// email (the PDF is made and downloaded in the browser, stamped with their name).
+const DOWNLOADS = {
+  "counsellor-worksheets": {
+    crmTag: "Worksheets download", // must exist in the CRM tag registry (Tags page)
+    notifyCc: ["akshay@letsenterprise.in", "akshayaj224@gmail.com"],
+    title: "Counsellor worksheets: the thaali map and the 1,095-day swap",
+    note: "Downloaded the counsellor worksheets (thaali map, 1,095-day swap) from /counsellors/worksheets",
+  },
+};
 const FROM = "Aditya Jhunjhunwala <aditya@letters.letsenterprise.in>";
 const NOTIFY_TO = "aditya@letsenterprise.in";
 
@@ -80,7 +92,7 @@ async function toCrm(f, w) {
   const token = process.env.CRM_BOT_TOKEN;
   if (!token) return "skipped (CRM_BOT_TOKEN not set on Vercel)";
   const day = new Date().toISOString().slice(0, 10);
-  const notes = `Webinar registration ${day} (${w.when}). Role: ${f.role || "?"}.` +
+  const notes = w.note ? `${w.note} on ${day}.` : `Webinar registration ${day} (${w.when}). Role: ${f.role || "?"}.` +
     (f.session === "YES" ? " Asked for a session for their students or parents." : "");
   const contact = { name: f.name || f.email, email: f.email, phone: f.phone || undefined, city: f.city || undefined,
     designation: f.role || undefined, notes };
@@ -144,7 +156,7 @@ export default async function handler(req, res) {
 
   // Spam gate for the webinar form: honeypot, too-fast submit, name required, per-IP burst limit.
   // Bots get a normal-looking success so they do not retry; nothing is written anywhere.
-  if (WEBINARS[magnet]) {
+  if (WEBINARS[magnet] || DOWNLOADS[magnet]) {
     const ip = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim() || "unknown";
     const tookMs = Number(body && body.t) || 0;
     const name = clean(body && body.name, 120);
@@ -202,6 +214,23 @@ export default async function handler(req, res) {
       }
   } catch (e) {
     console.error("webinar email exception", e);
+  }
+
+  try {
+    const w = DOWNLOADS[magnet];
+    if (w) {
+      const f = { name: fullName, email, role: "Independent career counsellor", org: clean(body.org, 160) };
+      let crm;
+      try { crm = await toCrm(f, w); } catch (e) { crm = "failed: " + (e && e.message); console.error("crm", e); }
+      const rows = Object.entries({ name: f.name, email, firm: f.org, crm }).map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0"><b>${k}</b></td><td>${esc(v)}</td></tr>`).join("");
+      await sendEmail(key, {
+        from: FROM, to: [NOTIFY_TO], ...(w.notifyCc && w.notifyCc.length ? { cc: w.notifyCc } : {}),
+        subject: `${crm.startsWith("failed") || crm.startsWith("skipped") ? "[NOT IN CRM] " : ""}Worksheets downloaded: ${f.name || email}${f.org ? " (" + f.org + ")" : ""}`,
+        html: `<p>A counsellor downloaded <b>${esc(w.title)}</b>, stamped with their name.</p><table>${rows}</table>`,
+      });
+    }
+  } catch (e) {
+    console.error("download notify exception", e);
   }
 
   return res.status(200).json({ ok: true, captured });
