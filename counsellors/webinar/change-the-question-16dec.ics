@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Aditya Jhunjhunwala//Webinar//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:change-the-question-20261216@adityajhunjhunwala.com
+DTSTAMP:20261214T041500Z
+DTSTART:20261216T053000Z
+DTEND:20261216T063000Z
+SUMMARY:Change the question: working session with Aditya Jhunjhunwala
+DESCRIPTION:Two tools for the next family that asks "which college?". The Zoom link comes by email on Wednesday morning.
+LOCATION:Online (Zoom)
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Reminder
+END:VALARM
+END:VEVENT
+END:VCALENDAR
