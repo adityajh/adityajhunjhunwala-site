@@ -122,7 +122,7 @@ form input{width:100%;font:500 17px var(--sans);padding:13px 14px;border:1.5px s
 
 <script src="pdf-lib.min.js" defer></script>
 <script src="fontkit.umd.min.js" defer></script>
-<script src="stamp.js" defer></script>
+<script src="stamp.js?v=2" defer></script>
 <script>
 (function(){
   var LAYOUT={"swap":{"name":{"page":0,"x":407.52,"top":55.75,"w":137.4,"h":14.73},"firm":{"page":0,"x":407.52,"top":73.3,"w":137.4,"h":13.03},"perm":[{"page":0,"x":39.68,"top":809.3,"w":515.91,"h":12.75},{"page":1,"x":39.68,"top":809.3,"w":515.91,"h":12.75}]},"rooms":{"name":{"page":0,"x":407.52,"top":55.75,"w":137.4,"h":14.73},"firm":{"page":0,"x":407.52,"top":73.3,"w":137.4,"h":13.03},"perm":[{"page":0,"x":39.68,"top":809.3,"w":515.91,"h":12.75},{"page":1,"x":39.68,"top":809.3,"w":515.91,"h":12.75}]}};
@@ -130,7 +130,7 @@ form input{width:100%;font:500 17px var(--sans);padding:13px 14px;border:1.5px s
   function bytes(u){return fetch(u,{cache:'force-cache'}).then(function(r){if(!r.ok)throw new Error(u+' '+r.status);return r.arrayBuffer();});}
   // Start fetching the fonts and blank worksheets as soon as the page is ready, so the click is quick.
   var assets=null;
-  function getAssets(){ if(!assets){ assets=Promise.all([bytes('inter-SemiBold.otf'),bytes('inter-Regular.otf'),bytes('thaali-map-base.pdf'),bytes('hours-swap-base.pdf')]); assets.catch(function(){assets=null;}); } return assets; }
+  function getAssets(){ if(!assets){ assets=Promise.all([bytes('inter-SemiBold.ttf'),bytes('inter-Regular.ttf'),bytes('thaali-map-base.pdf'),bytes('hours-swap-base.pdf')]); assets.catch(function(){assets=null;}); } return assets; }
   function libsReady(){ return new Promise(function(ok,no){ var n=0; (function wait(){ if(window.PDFLib&&window.fontkit&&window.stampWorksheet) return ok(); if(++n>300) return no(new Error('libs not loaded')); setTimeout(wait,100); })(); }); }
   window.addEventListener('load',function(){ setTimeout(getAssets,300); });
   function withTimeout(p,ms){ return Promise.race([p,new Promise(function(_,no){setTimeout(function(){no(new Error('timeout'));},ms);})]); }

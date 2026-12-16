@@ -18,8 +18,8 @@
   async function stampWorksheet(lib, fk, pdfBytes, layout, who, fonts) {
     var doc = await lib.PDFDocument.load(pdfBytes);
     doc.registerFontkit(fk);
-    var semi = await doc.embedFont(fonts.semi, { subset: true });
-    var reg = await doc.embedFont(fonts.reg, { subset: true });
+    var semi = await doc.embedFont(fonts.semi, { subset: false });
+    var reg = await doc.embedFont(fonts.reg, { subset: false });
     var navy = lib.rgb(26 / 255, 26 / 255, 46 / 255), grey = lib.rgb(0.42, 0.40, 0.36);
     var pages = doc.getPages();
     function line(box, text, font, size, color) {
