@@ -250,10 +250,12 @@ export default async function handler(req, res) {
   try {
     const w = FEEDBACK[magnet];
     if (w) {
-      const rating = Math.max(0, Math.min(5, parseInt(body.rating, 10) || 0));
+      const rn = parseInt(body.rating, 10);
+      const rating = Number.isFinite(rn) ? Math.max(0, Math.min(10, rn)) : null;
+      const nps = rating === null ? "" : rating >= 9 ? " promoter" : rating >= 7 ? " passive" : " detractor";
       const f = {
         name: fullName, email, org: clean(body.org, 160), role: "Independent career counsellor",
-        rating: rating ? rating + " / 5" : "not given", tool: clean(body.tool, 60),
+        rating: rating === null ? "not given" : rating + " / 10," + nps, tool: clean(body.tool, 60),
         useful: clean(body.useful, 1500), better: clean(body.better, 1500),
         session: body.session === true ? "YES" : "no", le_interest: body.le === true ? "YES, wants to know more about Let's Enterprise" : "no", quote: body.quote === true ? "YES, may quote with name and firm" : "no",
       };

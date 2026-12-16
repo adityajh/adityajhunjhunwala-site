@@ -43,13 +43,13 @@ input[type=text],input[type=email],textarea{width:100%;font:500 17px var(--sans)
 input:focus,textarea:focus{border-color:var(--navy);outline:none}
 textarea{min-height:96px;resize:vertical;line-height:1.5}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.scale{display:flex;gap:10px}
+.scale{display:grid;grid-template-columns:repeat(11,1fr);gap:6px;max-width:620px}
 .scale label,.pills label{position:relative;cursor:pointer}
 .scale input,.pills input{position:absolute;opacity:0;pointer-events:none}
-.scale span{display:flex;align-items:center;justify-content:center;width:56px;height:56px;border:1.5px solid var(--navy);border-radius:10px;font:800 20px var(--sans);background:#fff}
+.scale span{display:flex;align-items:center;justify-content:center;height:50px;border:1.5px solid var(--navy);border-radius:8px;font:800 18px var(--sans);background:#fff}
 .scale input:checked+span{background:var(--navy);color:var(--cream)}
 .scale input:focus-visible+span,.pills input:focus-visible+span{outline:3px solid var(--teal);outline-offset:2px}
-.ends{display:flex;justify-content:space-between;max-width:320px;font-size:14px;color:var(--grey);margin-top:6px}
+.ends{display:flex;justify-content:space-between;max-width:620px;font-size:14px;color:var(--grey);margin-top:6px}
 .pills{display:flex;flex-wrap:wrap;gap:10px}
 .pills span{display:inline-block;padding:10px 16px;border:1.5px solid var(--navy);border-radius:999px;font-weight:600;font-size:16px;background:#fff}
 .pills input:checked+span{background:var(--teal);border-color:var(--teal);color:#fff}
@@ -66,7 +66,7 @@ textarea{min-height:96px;resize:vertical;line-height:1.5}
 .done p{margin:0 0 20px}
 .foot{border-top:1px solid var(--goldl);padding:28px 0 40px;font-size:15px}
 .foot .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;max-width:1120px}
-@media (max-width:560px){.row2{grid-template-columns:1fr}.card{padding:22px}.scale{gap:8px}.scale span{width:50px;height:50px}}
+@media (max-width:560px){.row2{grid-template-columns:1fr}.card{padding:22px}.scale{grid-template-columns:repeat(6,1fr);gap:8px}.scale span{height:48px}}
 </style>
 </head>
 <body>
@@ -82,15 +82,21 @@ textarea{min-height:96px;resize:vertical;line-height:1.5}
 
 <form class="card" id="form" novalidate>
   <fieldset class="q">
-    <legend>How useful was the session for your work?</legend>
+    <legend>How likely are you to recommend this session to another counsellor?</legend>
     <div class="scale" id="scale">
+      <label><input type="radio" name="rating" value="0"><span>0</span></label>
       <label><input type="radio" name="rating" value="1"><span>1</span></label>
       <label><input type="radio" name="rating" value="2"><span>2</span></label>
       <label><input type="radio" name="rating" value="3"><span>3</span></label>
       <label><input type="radio" name="rating" value="4"><span>4</span></label>
       <label><input type="radio" name="rating" value="5"><span>5</span></label>
+      <label><input type="radio" name="rating" value="6"><span>6</span></label>
+      <label><input type="radio" name="rating" value="7"><span>7</span></label>
+      <label><input type="radio" name="rating" value="8"><span>8</span></label>
+      <label><input type="radio" name="rating" value="9"><span>9</span></label>
+      <label><input type="radio" name="rating" value="10"><span>10</span></label>
     </div>
-    <div class="ends"><span>Not useful</span><span>Very useful</span></div>
+    <div class="ends"><span>0 &middot; Not at all likely</span><span>10 &middot; Extremely likely</span></div>
   </fieldset>
 
   <fieldset class="q">
@@ -146,7 +152,7 @@ textarea{min-height:96px;resize:vertical;line-height:1.5}
     e.preventDefault();
     var F=form.elements, name=F['name'].value.trim(), email=F['email'].value.trim();
     var rating=val('rating');
-    if(!rating){msg.textContent='Please pick a number from 1 to 5.';document.getElementById('scale').scrollIntoView({behavior:'smooth',block:'center'});return;}
+    if(!rating){msg.textContent='Please pick a number from 0 to 10.';document.getElementById('scale').scrollIntoView({behavior:'smooth',block:'center'});return;}
     if(name.length<2){msg.textContent='Please add your name.';F['name'].focus();return;}
     if(!EMAIL.test(email)){msg.textContent='Please add a valid email.';F['email'].focus();return;}
     go.disabled=true; msg.textContent='Sending…';
