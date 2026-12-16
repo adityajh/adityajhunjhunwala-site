@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How was today's session? Change the question, feedback</title>
+<meta name="description" content="Two minutes of feedback on Change the question, the working session for counsellors with Aditya Jhunjhunwala.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://www.adityajhunjhunwala.com/counsellors/feedback/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.adityajhunjhunwala.com/counsellors/feedback/">
+<meta property="og:title" content="How was today's session?">
+<meta property="og:description" content="Two minutes of feedback on Change the question. It shapes the next one.">
+<meta property="og:image" content="https://www.adityajhunjhunwala.com/counsellors/worksheets/thaali-p1.jpg">
+<meta name="theme-color" content="#1A1A2E">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1A1A2E;--cream:#F8F6F0;--gold:#D4A843;--goldl:#F0D78C;--teal:#0F9B8E;--grey:#8C8577;--line:#C9C2B2;
+--serif:"DM Serif Display",Georgia,serif;--sans:"Inter",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--navy);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.wrap{max-width:720px;margin:0 auto;padding:0 24px}
+.top{border-bottom:1px solid var(--goldl)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:1120px}
+.brand{font-family:var(--serif);font-size:21px;text-decoration:none}
+.top a.back{font-weight:600;font-size:16px;text-decoration:none}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;margin:0}
+.hero{padding:52px 0 24px}
+.kicker{font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 14px}
+.hero h1{font-size:clamp(38px,6vw,52px)}
+.rule{width:88px;height:4px;background:var(--gold);margin:22px 0}
+.lede{font-size:18px;margin:0}
+.card{background:#fff;border:1.5px solid var(--navy);border-radius:12px;padding:30px;margin:8px 0 48px}
+.q{margin:0 0 28px;border:0;padding:0}
+.q legend,.q>label{display:block;font-weight:700;font-size:17px;margin:0 0 10px;padding:0}
+.q .hint{font-weight:400;color:var(--grey);font-size:15px}
+input[type=text],input[type=email],textarea{width:100%;font:500 17px var(--sans);padding:13px 14px;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:var(--navy)}
+input:focus,textarea:focus{border-color:var(--navy);outline:none}
+textarea{min-height:96px;resize:vertical;line-height:1.5}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.scale{display:flex;gap:10px}
+.scale label,.pills label{position:relative;cursor:pointer}
+.scale input,.pills input{position:absolute;opacity:0;pointer-events:none}
+.scale span{display:flex;align-items:center;justify-content:center;width:56px;height:56px;border:1.5px solid var(--navy);border-radius:10px;font:800 20px var(--sans);background:#fff}
+.scale input:checked+span{background:var(--navy);color:var(--cream)}
+.scale input:focus-visible+span,.pills input:focus-visible+span{outline:3px solid var(--teal);outline-offset:2px}
+.ends{display:flex;justify-content:space-between;max-width:320px;font-size:14px;color:var(--grey);margin-top:6px}
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+.pills span{display:inline-block;padding:10px 16px;border:1.5px solid var(--navy);border-radius:999px;font-weight:600;font-size:16px;background:#fff}
+.pills input:checked+span{background:var(--teal);border-color:var(--teal);color:#fff}
+.q>label.check{display:flex;gap:12px;align-items:flex-start;margin:0 0 14px;font-weight:500;font-size:16px;cursor:pointer}
+.row2 label{display:block;font-weight:700;font-size:17px;margin:0 0 10px}
+.check input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--navy);flex:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.btn{display:inline-flex;align-items:center;justify-content:center;font:700 17px/1 var(--sans);padding:17px 28px;border-radius:8px;border:0;cursor:pointer;background:var(--navy);color:var(--cream);text-decoration:none}
+.btn.gold{background:var(--goldl);color:var(--navy)}
+.btn:disabled{opacity:.6;cursor:wait}
+.msg{margin-top:14px;font-size:16px;min-height:1.4em;color:#9a3b2a}
+.done{display:none;background:var(--navy);color:var(--cream);border-radius:12px;padding:34px;margin:8px 0 48px}
+.done h2{font-size:clamp(30px,4vw,40px);margin-bottom:12px}
+.done p{margin:0 0 20px}
+.foot{border-top:1px solid var(--goldl);padding:28px 0 40px;font-size:15px}
+.foot .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;max-width:1120px}
+@media (max-width:560px){.row2{grid-template-columns:1fr}.card{padding:22px}.scale{gap:8px}.scale span{width:50px;height:50px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Aditya Jhunjhunwala</a><a class="back" href="/counsellors/">More for counsellors</a></div></header>
+
+<main class="wrap">
+<section class="hero">
+  <p class="kicker">Change the question | 16 December</p>
+  <h1>How was today's session?</h1>
+  <div class="rule"></div>
+  <p class="lede">Two minutes. Honest is more useful than kind. It shapes the next one.</p>
+</section>
+
+<form class="card" id="form" novalidate>
+  <fieldset class="q">
+    <legend>How useful was the session for your work?</legend>
+    <div class="scale" id="scale">
+      <label><input type="radio" name="rating" value="1"><span>1</span></label>
+      <label><input type="radio" name="rating" value="2"><span>2</span></label>
+      <label><input type="radio" name="rating" value="3"><span>3</span></label>
+      <label><input type="radio" name="rating" value="4"><span>4</span></label>
+      <label><input type="radio" name="rating" value="5"><span>5</span></label>
+    </div>
+    <div class="ends"><span>Not useful</span><span>Very useful</span></div>
+  </fieldset>
+
+  <fieldset class="q">
+    <legend>Which tool will you try first with a student?</legend>
+    <div class="pills">
+      <label><input type="radio" name="tool" value="The thaali map"><span>The thaali map</span></label>
+      <label><input type="radio" name="tool" value="The 1,095-day swap"><span>The 1,095-day swap</span></label>
+      <label><input type="radio" name="tool" value="Both"><span>Both</span></label>
+      <label><input type="radio" name="tool" value="Not sure yet"><span>Not sure yet</span></label>
+    </div>
+  </fieldset>
+
+  <div class="q"><label for="useful">What was most useful? <span class="hint">An idea, a moment, a line</span></label>
+    <textarea id="useful" name="useful" maxlength="1500"></textarea></div>
+
+  <div class="q"><label for="better">What would have made it better?</label>
+    <textarea id="better" name="better" maxlength="1500"></textarea></div>
+
+  <div class="q row2">
+    <div><label for="name">Your name</label><input type="text" id="name" name="name" autocomplete="name" required maxlength="60"></div>
+    <div><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" required maxlength="120"></div>
+  </div>
+  <div class="q"><label for="org">Firm or school <span class="hint">Optional</span></label>
+    <input type="text" id="org" name="org" autocomplete="organization" maxlength="70"></div>
+
+  <div class="q">
+    <label class="check"><input type="checkbox" name="session"><span>I would like a session like this for my students or their parents.</span></label>
+    <label class="check"><input type="checkbox" name="quote"><span>You may quote my feedback with my name and firm.</span></label>
+  </div>
+
+  <div class="hp" aria-hidden="true"><label for="hpot">Leave this empty</label><input id="hpot" name="hpot" tabindex="-1" autocomplete="off"></div>
+  <button class="btn" id="go" type="submit">Send feedback</button>
+  <div class="msg" id="msg" role="status" aria-live="polite"></div>
+</form>
+
+<div class="done" id="done">
+  <h2>Thank you.</h2>
+  <p id="thanks">I read every response myself.</p>
+  <p>The two worksheets from today, with your name on them, are ready to download.</p>
+  <a class="btn gold" href="/counsellors/worksheets/">Get the worksheets</a>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap"><span>Aditya Jhunjhunwala</span><a href="/counsellors/">adityajhunjhunwala.com/counsellors</a></div></footer>
+
+<script>
+(function(){
+  var t0=Date.now(), form=document.getElementById('form'), msg=document.getElementById('msg'), go=document.getElementById('go');
+  var EMAIL=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  function val(n){var el=form.querySelector('input[name="'+n+'"]:checked');return el?el.value:'';}
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var F=form.elements, name=F['name'].value.trim(), email=F['email'].value.trim();
+    var rating=val('rating');
+    if(!rating){msg.textContent='Please pick a number from 1 to 5.';document.getElementById('scale').scrollIntoView({behavior:'smooth',block:'center'});return;}
+    if(name.length<2){msg.textContent='Please add your name.';F['name'].focus();return;}
+    if(!EMAIL.test(email)){msg.textContent='Please add a valid email.';F['email'].focus();return;}
+    go.disabled=true; msg.textContent='Sending…';
+    fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      magnet:'counsellor-feedback-2026-12-16',name:name,email:email,org:F['org'].value.trim(),
+      rating:rating,tool:val('tool'),useful:F['useful'].value.trim(),better:F['better'].value.trim(),
+      session:F['session'].checked,quote:F['quote'].checked,hpot:F['hpot'].value,t:Date.now()-t0})})
+    .then(function(r){return r.json().then(function(j){return {s:r.status,j:j};});})
+    .then(function(r){
+      if(r.s===429){throw new Error('rate');}
+      if(!r.j||!r.j.ok){throw new Error('bad');}
+      document.getElementById('thanks').textContent='Thank you, '+name.split(/\s+/)[0]+'. I read every response myself.';
+      form.style.display='none'; var d=document.getElementById('done'); d.style.display='block'; d.scrollIntoView({behavior:'smooth',block:'start'});
+    }).catch(function(err){
+      go.disabled=false;
+      msg.textContent=(err&&err.message==='rate')?'Too many tries from this connection. Please wait a few minutes and send again.':'That did not go through. Please try again, or write to aditya@letsenterprise.in.';
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -13,6 +13,7 @@ const AUDIENCES = {
   "counsellor-webinar-2026-12-16": "6c7c5d80-3b4e-4cb4-951e-618af23d4987", // Webinar: Change the question (16 Dec 2026), /counsellors/webinar
   "counsellor-webinar-2026-12-12": "6c7c5d80-3b4e-4cb4-951e-618af23d4987", // old key: a page cached before the move to 16 Dec
   "counsellor-worksheets": "29c5cd2b-37f3-4944-956f-0cccc2d93758", // Magnet: counsellor worksheets, /counsellors/worksheets (name-stamped PDFs)
+  "counsellor-feedback-2026-12-16": "6c7c5d80-3b4e-4cb4-951e-618af23d4987", // Feedback form, /counsellors/feedback (no audience write; key only validates)
 };
 
 // Webinar registrations: Resend audience (for the reminder and follow-up mails), the outreach CRM
@@ -40,10 +41,23 @@ const DOWNLOADS = {
     note: "Downloaded the counsellor worksheets (thaali map, 1,095-day swap) from /counsellors/worksheets",
   },
 };
+// Post-session feedback: no audience write (so an unsubscribed person is never re-subscribed), no
+// confirmation email. Every response is emailed to Adi and Akshay in full; the CRM gets the contact,
+// the webinar tag, and a call reminder if they asked for a session.
+const FEEDBACK = {
+  "counsellor-feedback-2026-12-16": {
+    crmTag: "Webinar-16Dec2026",
+    crmSessionTag: "Session requested",
+    notifyCc: ["akshay@letsenterprise.in", "akshayaj224@gmail.com"],
+    title: "Change the question (webinar, 16 Dec 2026)",
+    note: "Gave feedback on the counsellor webinar Change the question (16 Dec 2026) at /counsellors/feedback",
+  },
+};
 const FROM = "Aditya Jhunjhunwala <aditya@letters.letsenterprise.in>";
 const NOTIFY_TO = "aditya@letsenterprise.in";
 
 function clean(s, n) { return String(s || "").replace(/[\r\n<>]/g, " ").trim().slice(0, n || 200); }
+function escL(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 function esc(s) { return clean(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;"); }
 
 // Registrations go into the LE outreach CRM through its agent door (/api/bot, see BOT-API.md in
@@ -156,7 +170,7 @@ export default async function handler(req, res) {
 
   // Spam gate for the webinar form: honeypot, too-fast submit, name required, per-IP burst limit.
   // Bots get a normal-looking success so they do not retry; nothing is written anywhere.
-  if (WEBINARS[magnet] || DOWNLOADS[magnet]) {
+  if (WEBINARS[magnet] || DOWNLOADS[magnet] || FEEDBACK[magnet]) {
     const ip = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim() || "unknown";
     const tookMs = Number(body && body.t) || 0;
     const name = clean(body && body.name, 120);
@@ -177,7 +191,7 @@ export default async function handler(req, res) {
   }
 
   let captured = false;
-  try {
+  if (!FEEDBACK[magnet]) try {
     const r = await fetch(`https://api.resend.com/audiences/${audienceId}/contacts`, {
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
@@ -231,6 +245,31 @@ export default async function handler(req, res) {
     }
   } catch (e) {
     console.error("download notify exception", e);
+  }
+
+  try {
+    const w = FEEDBACK[magnet];
+    if (w) {
+      const rating = Math.max(0, Math.min(5, parseInt(body.rating, 10) || 0));
+      const f = {
+        name: fullName, email, org: clean(body.org, 160), role: "Independent career counsellor",
+        rating: rating ? rating + " / 5" : "not given", tool: clean(body.tool, 60),
+        useful: clean(body.useful, 1500), better: clean(body.better, 1500),
+        session: body.session === true ? "YES" : "no", quote: body.quote === true ? "YES, may quote with name and firm" : "no",
+      };
+      let crm;
+      try { crm = await toCrm({ name: f.name, email, org: f.org, role: f.role, session: f.session }, w); } catch (e) { crm = "failed: " + (e && e.message); console.error("crm", e); }
+      const rows = Object.entries({ ...f, crm }).filter(([k]) => k !== "role").map(([k, v]) => `<tr><td style="padding:6px 12px 6px 0;vertical-align:top"><b>${k}</b></td><td style="padding:6px 0">${escL(v)}</td></tr>`).join("");
+      await sendEmail(key, {
+        from: FROM, to: [NOTIFY_TO], ...(w.notifyCc && w.notifyCc.length ? { cc: w.notifyCc } : {}),
+        reply_to: email,
+        subject: `${f.session === "YES" ? "SESSION REQUESTED: " : ""}Webinar feedback (${f.rating}): ${f.name || email}${f.org ? " (" + f.org + ")" : ""}`,
+        html: `<p>Feedback on <b>${esc(w.title)}</b>.</p><table>${rows}</table><p>Reply to this email to answer them directly.${f.session === "YES" ? " They asked for a session: reply within 48 hours." : ""}</p>`,
+      });
+      captured = true;
+    }
+  } catch (e) {
+    console.error("feedback exception", e);
   }
 
   return res.status(200).json({ ok: true, captured });
