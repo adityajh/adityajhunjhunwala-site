@@ -255,7 +255,7 @@ export default async function handler(req, res) {
         name: fullName, email, org: clean(body.org, 160), role: "Independent career counsellor",
         rating: rating ? rating + " / 5" : "not given", tool: clean(body.tool, 60),
         useful: clean(body.useful, 1500), better: clean(body.better, 1500),
-        session: body.session === true ? "YES" : "no", quote: body.quote === true ? "YES, may quote with name and firm" : "no",
+        session: body.session === true ? "YES" : "no", le_interest: body.le === true ? "YES, wants to know more about Let's Enterprise" : "no", quote: body.quote === true ? "YES, may quote with name and firm" : "no",
       };
       let crm;
       try { crm = await toCrm({ name: f.name, email, org: f.org, role: f.role, session: f.session }, w); } catch (e) { crm = "failed: " + (e && e.message); console.error("crm", e); }
@@ -263,8 +263,8 @@ export default async function handler(req, res) {
       await sendEmail(key, {
         from: FROM, to: [NOTIFY_TO], ...(w.notifyCc && w.notifyCc.length ? { cc: w.notifyCc } : {}),
         reply_to: email,
-        subject: `${f.session === "YES" ? "SESSION REQUESTED: " : ""}Webinar feedback (${f.rating}): ${f.name || email}${f.org ? " (" + f.org + ")" : ""}`,
-        html: `<p>Feedback on <b>${esc(w.title)}</b>.</p><table>${rows}</table><p>Reply to this email to answer them directly.${f.session === "YES" ? " They asked for a session: reply within 48 hours." : ""}</p>`,
+        subject: `${f.session === "YES" ? "SESSION REQUESTED: " : ""}${body.le === true ? "LE INTEREST: " : ""}Webinar feedback (${f.rating}): ${f.name || email}${f.org ? " (" + f.org + ")" : ""}`,
+        html: `<p>Feedback on <b>${esc(w.title)}</b>.</p><table>${rows}</table><p>Reply to this email to answer them directly.${f.session === "YES" ? " They asked for a session: reply within 48 hours." : ""}${body.le === true ? " They want to know more about Let's Enterprise: send them the Working BBA overview." : ""}</p>`,
       });
       captured = true;
     }

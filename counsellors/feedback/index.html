@@ -118,6 +118,7 @@ textarea{min-height:96px;resize:vertical;line-height:1.5}
 
   <div class="q">
     <label class="check"><input type="checkbox" name="session"><span>I would like a session like this for my students or their parents.</span></label>
+    <label class="check"><input type="checkbox" name="le"><span>I would like to know more about Let&rsquo;s Enterprise.</span></label>
     <label class="check"><input type="checkbox" name="quote"><span>You may quote my feedback with my name and firm.</span></label>
   </div>
 
@@ -152,7 +153,7 @@ textarea{min-height:96px;resize:vertical;line-height:1.5}
     fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
       magnet:'counsellor-feedback-2026-12-16',name:name,email:email,org:F['org'].value.trim(),
       rating:rating,tool:val('tool'),useful:F['useful'].value.trim(),better:F['better'].value.trim(),
-      session:F['session'].checked,quote:F['quote'].checked,hpot:F['hpot'].value,t:Date.now()-t0})})
+      session:F['session'].checked,le:F['le'].checked,quote:F['quote'].checked,hpot:F['hpot'].value,t:Date.now()-t0})})
     .then(function(r){return r.json().then(function(j){return {s:r.status,j:j};});})
     .then(function(r){
       if(r.s===429){throw new Error('rate');}
