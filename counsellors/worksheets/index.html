@@ -122,15 +122,15 @@ form input{width:100%;font:500 17px var(--sans);padding:13px 14px;border:1.5px s
 
 <script src="pdf-lib.min.js" defer></script>
 <script src="fontkit.umd.min.js" defer></script>
-<script src="stamp.js?v=2" defer></script>
+<script src="stamp.js?v=3" defer></script>
 <script>
 (function(){
-  var LAYOUT={"swap":{"name":{"page":0,"x":407.52,"top":55.75,"w":137.4,"h":14.73},"firm":{"page":0,"x":407.52,"top":73.3,"w":137.4,"h":13.03},"perm":[{"page":0,"x":39.68,"top":809.3,"w":515.91,"h":12.75},{"page":1,"x":39.68,"top":809.3,"w":515.91,"h":12.75}]},"rooms":{"name":{"page":0,"x":407.52,"top":55.75,"w":137.4,"h":14.73},"firm":{"page":0,"x":407.52,"top":73.3,"w":137.4,"h":13.03},"perm":[{"page":0,"x":39.68,"top":809.3,"w":515.91,"h":12.75},{"page":1,"x":39.68,"top":809.3,"w":515.91,"h":12.75}]}};
+  var LAYOUT={"swap":{"firm":[{"page":0,"x":327.19,"top":36.84,"w":228.4,"h":10.62},{"page":1,"x":266.61,"top":36.84,"w":288.97,"h":10.62}],"perm":[{"page":0,"x":39.68,"top":809.3,"w":515.91,"h":12.75},{"page":1,"x":39.68,"top":809.3,"w":515.91,"h":12.75}]},"rooms":{"firm":[{"page":0,"x":303.53,"top":36.84,"w":252.06,"h":10.62},{"page":1,"x":227.5,"top":36.84,"w":328.09,"h":10.62}],"perm":[{"page":0,"x":39.68,"top":809.3,"w":515.91,"h":12.75},{"page":1,"x":39.68,"top":809.3,"w":515.91,"h":12.75}]}};
   var t0=Date.now(), form=document.getElementById('form'), msg=document.getElementById('msg'), go=document.getElementById('go');
   function bytes(u){return fetch(u,{cache:'force-cache'}).then(function(r){if(!r.ok)throw new Error(u+' '+r.status);return r.arrayBuffer();});}
   // Start fetching the fonts and blank worksheets as soon as the page is ready, so the click is quick.
   var assets=null;
-  function getAssets(){ if(!assets){ assets=Promise.all([bytes('inter-SemiBold.ttf'),bytes('inter-Regular.ttf'),bytes('thaali-map-base.pdf'),bytes('hours-swap-base.pdf')]); assets.catch(function(){assets=null;}); } return assets; }
+  function getAssets(){ if(!assets){ assets=Promise.all([bytes('inter-ExtraBold.ttf'),bytes('inter-Regular.ttf'),bytes('thaali-map-base.pdf?v=3'),bytes('hours-swap-base.pdf?v=3')]); assets.catch(function(){assets=null;}); } return assets; }
   function libsReady(){ return new Promise(function(ok,no){ var n=0; (function wait(){ if(window.PDFLib&&window.fontkit&&window.stampWorksheet) return ok(); if(++n>300) return no(new Error('libs not loaded')); setTimeout(wait,100); })(); }); }
   window.addEventListener('load',function(){ setTimeout(getAssets,300); });
   function withTimeout(p,ms){ return Promise.race([p,new Promise(function(_,no){setTimeout(function(){no(new Error('timeout'));},ms);})]); }
@@ -146,7 +146,7 @@ form input{width:100%;font:500 17px var(--sans);padding:13px 14px;border:1.5px s
     try{fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({magnet:'counsellor-worksheets',name:name,email:email,org:org,hpot:F['hpot'].value,t:Date.now()-t0})}).catch(function(){});}catch(x){}
     withTimeout(Promise.all([libsReady(),getAssets()]),45000).then(function(r){
       msg.textContent='Adding your name…';
-      var b=r[1], fonts={semi:b[0],reg:b[1]}, who={name:name,firm:org};
+      var b=r[1], fonts={xb:b[0],reg:b[1]}, who={name:name,firm:org};
       return withTimeout(Promise.all([stampWorksheet(PDFLib,fontkit,b[2],LAYOUT.rooms,who,fonts),stampWorksheet(PDFLib,fontkit,b[3],LAYOUT.swap,who,fonts)]),45000);
     }).then(function(out){
       var s=slug(name);
