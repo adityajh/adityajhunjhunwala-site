@@ -101,7 +101,7 @@ form input{width:100%;font:500 17px var(--sans);padding:13px 14px;border:1.5px s
         <div class="f"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required maxlength="60"></div>
         <div class="f"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="120"></div>
         <div class="f"><label for="org">Firm or school</label><input id="org" name="org" autocomplete="organization" required maxlength="70"></div>
-        <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="hp" aria-hidden="true"><label for="hpot">Leave this empty</label><input id="hpot" name="hpot" tabindex="-1" autocomplete="off"></div>
         <button class="btn" id="go" type="submit">Get my worksheets</button>
         <div class="msg" id="msg" role="status" aria-live="polite"></div>
       </form>
@@ -120,12 +120,20 @@ form input{width:100%;font:500 17px var(--sans);padding:13px 14px;border:1.5px s
 
 <footer class="foot"><div class="wrap"><span>Frameworks by Aditya Jhunjhunwala</span><a href="/counsellors/">adityajhunjhunwala.com/counsellors</a></div></footer>
 
+<script src="pdf-lib.min.js" defer></script>
+<script src="fontkit.umd.min.js" defer></script>
+<script src="stamp.js" defer></script>
 <script>
 (function(){
   var LAYOUT={"swap":{"name":{"page":0,"x":407.52,"top":55.75,"w":137.4,"h":14.73},"firm":{"page":0,"x":407.52,"top":73.3,"w":137.4,"h":13.03},"perm":[{"page":0,"x":39.68,"top":809.3,"w":515.91,"h":12.75},{"page":1,"x":39.68,"top":809.3,"w":515.91,"h":12.75}]},"rooms":{"name":{"page":0,"x":407.52,"top":55.75,"w":137.4,"h":14.73},"firm":{"page":0,"x":407.52,"top":73.3,"w":137.4,"h":13.03},"perm":[{"page":0,"x":39.68,"top":809.3,"w":515.91,"h":12.75},{"page":1,"x":39.68,"top":809.3,"w":515.91,"h":12.75}]}};
   var t0=Date.now(), form=document.getElementById('form'), msg=document.getElementById('msg'), go=document.getElementById('go');
-  function load(src){return new Promise(function(ok,no){var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s);});}
-  function bytes(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(u);return r.arrayBuffer();});}
+  function bytes(u){return fetch(u,{cache:'force-cache'}).then(function(r){if(!r.ok)throw new Error(u+' '+r.status);return r.arrayBuffer();});}
+  // Start fetching the fonts and blank worksheets as soon as the page is ready, so the click is quick.
+  var assets=null;
+  function getAssets(){ if(!assets){ assets=Promise.all([bytes('inter-SemiBold.otf'),bytes('inter-Regular.otf'),bytes('thaali-map-base.pdf'),bytes('hours-swap-base.pdf')]); assets.catch(function(){assets=null;}); } return assets; }
+  function libsReady(){ return new Promise(function(ok,no){ var n=0; (function wait(){ if(window.PDFLib&&window.fontkit&&window.stampWorksheet) return ok(); if(++n>300) return no(new Error('libs not loaded')); setTimeout(wait,100); })(); }); }
+  window.addEventListener('load',function(){ setTimeout(getAssets,300); });
+  function withTimeout(p,ms){ return Promise.race([p,new Promise(function(_,no){setTimeout(function(){no(new Error('timeout'));},ms);})]); }
   function slug(s){return s.replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'copy';}
   var EMAIL=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   form.addEventListener('submit',function(e){
@@ -135,12 +143,11 @@ form input{width:100%;font:500 17px var(--sans);padding:13px 14px;border:1.5px s
     if(!EMAIL.test(email)){msg.textContent='Please add a valid email.';F['email'].focus();return;}
     if(org.length<2){msg.textContent='Please add your firm or school.';F['org'].focus();return;}
     go.disabled=true; msg.textContent='Making your copies…';
-    try{fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({magnet:'counsellor-worksheets',name:name,email:email,org:org,website:F['website'].value,t:Date.now()-t0})}).catch(function(){});}catch(x){}
-    Promise.all([load('pdf-lib.min.js'),load('fontkit.umd.min.js'),load('stamp.js')]).then(function(){
-      return Promise.all([bytes('inter-SemiBold.otf'),bytes('inter-Regular.otf'),bytes('thaali-map-base.pdf'),bytes('hours-swap-base.pdf')]);
-    }).then(function(b){
-      var fonts={semi:b[0],reg:b[1]}, who={name:name,firm:org};
-      return Promise.all([stampWorksheet(PDFLib,fontkit,b[2],LAYOUT.rooms,who,fonts),stampWorksheet(PDFLib,fontkit,b[3],LAYOUT.swap,who,fonts)]);
+    try{fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({magnet:'counsellor-worksheets',name:name,email:email,org:org,hpot:F['hpot'].value,t:Date.now()-t0})}).catch(function(){});}catch(x){}
+    withTimeout(Promise.all([libsReady(),getAssets()]),45000).then(function(r){
+      msg.textContent='Adding your name…';
+      var b=r[1], fonts={semi:b[0],reg:b[1]}, who={name:name,firm:org};
+      return withTimeout(Promise.all([stampWorksheet(PDFLib,fontkit,b[2],LAYOUT.rooms,who,fonts),stampWorksheet(PDFLib,fontkit,b[3],LAYOUT.swap,who,fonts)]),45000);
     }).then(function(out){
       var s=slug(name);
       var a1=document.getElementById('dl1'), a2=document.getElementById('dl2');
@@ -148,8 +155,10 @@ form input{width:100%;font:500 17px var(--sans);padding:13px 14px;border:1.5px s
       a2.href=URL.createObjectURL(new Blob([out[1]],{type:'application/pdf'})); a2.setAttribute('download','1095-Day-Swap-'+s+'.pdf');
       document.getElementById('whofor').textContent='Made for '+name+', '+org+'.';
       form.style.display='none'; document.getElementById('done').style.display='block';
-    }).catch(function(){
-      go.disabled=false; msg.textContent='Something went wrong making your copies. Please try again, or write to aditya@letsenterprise.in.';
+    }).catch(function(err){
+      if(window.console)console.error('worksheets',err);
+      go.disabled=false;
+      msg.textContent=(err&&err.message==='timeout')?'This is taking too long on this connection. Please try again, or open this page on a laptop.':'Something went wrong making your copies. Please try again, or write to aditya@letsenterprise.in.';
     });
   });
 })();

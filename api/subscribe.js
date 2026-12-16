@@ -160,7 +160,7 @@ export default async function handler(req, res) {
     const ip = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim() || "unknown";
     const tookMs = Number(body && body.t) || 0;
     const name = clean(body && body.name, 120);
-    if ((body && body.website) || (tookMs && tookMs < 2500)) return res.status(200).json({ ok: true, captured: true });
+    if ((body && (body.website || body.hpot)) || (tookMs && tookMs < 2500)) return res.status(200).json({ ok: true, captured: true });
     if (name.length < 2) return res.status(400).json({ ok: false, error: "bad_name" });
     if (rateLimited(ip)) return res.status(429).json({ ok: false, error: "rate_limited" });
   }
