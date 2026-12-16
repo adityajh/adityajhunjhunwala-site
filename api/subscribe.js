@@ -165,7 +165,7 @@ export default async function handler(req, res) {
   const magnet = (body && body.magnet || "").trim().toLowerCase();
   const audienceId = AUDIENCES[magnet];
 
-  if (!EMAIL_RE.test(email)) return res.status(400).json({ ok: false, error: "bad_email" });
+  if (!EMAIL_RE.test(email) && !FEEDBACK[magnet]) return res.status(400).json({ ok: false, error: "bad_email" });
   if (!audienceId)          return res.status(400).json({ ok: false, error: "bad_magnet" });
 
   // Spam gate for the webinar form: honeypot, too-fast submit, name required, per-IP burst limit.
@@ -259,14 +259,16 @@ export default async function handler(req, res) {
         useful: clean(body.useful, 1500), better: clean(body.better, 1500),
         session: body.session === true ? "YES" : "no", le_interest: body.le === true ? "YES, wants to know more about Let's Enterprise" : "no", quote: body.quote === true ? "YES, may quote with name and firm" : "no",
       };
-      let crm;
-      try { crm = await toCrm({ name: f.name, email, org: f.org, role: f.role, session: f.session }, w); } catch (e) { crm = "failed: " + (e && e.message); console.error("crm", e); }
+      if (clean(body.useful, 1500).length < 2) return res.status(400).json({ ok: false, error: "bad_useful" });
+      // The form no longer asks for email (16 Dec 2026), so most responses skip the CRM; match by name.
+      let crm = "skipped (no email on the feedback form; match by name to the webinar registrants)";
+      if (EMAIL_RE.test(email)) { try { crm = await toCrm({ name: f.name, email, org: f.org, role: f.role, session: f.session }, w); } catch (e) { crm = "failed: " + (e && e.message); console.error("crm", e); } }
       const rows = Object.entries({ ...f, crm }).filter(([k]) => k !== "role").map(([k, v]) => `<tr><td style="padding:6px 12px 6px 0;vertical-align:top"><b>${k}</b></td><td style="padding:6px 0">${escL(v)}</td></tr>`).join("");
       await sendEmail(key, {
         from: FROM, to: [NOTIFY_TO], ...(w.notifyCc && w.notifyCc.length ? { cc: w.notifyCc } : {}),
-        reply_to: email,
-        subject: `${f.session === "YES" ? "SESSION REQUESTED: " : ""}${body.le === true ? "LE INTEREST: " : ""}Webinar feedback (${f.rating}): ${f.name || email}${f.org ? " (" + f.org + ")" : ""}`,
-        html: `<p>Feedback on <b>${esc(w.title)}</b>.</p><table>${rows}</table><p>Reply to this email to answer them directly.${f.session === "YES" ? " They asked for a session: reply within 48 hours." : ""}${body.le === true ? " They want to know more about Let's Enterprise: send them the Working BBA overview." : ""}</p>`,
+        ...(EMAIL_RE.test(email) ? { reply_to: email } : {}),
+        subject: `${f.session === "YES" ? "SESSION REQUESTED: " : ""}${body.le === true ? "LE INTEREST: " : ""}Webinar feedback (${f.rating}): ${f.name || email || "anonymous"}${f.org ? " (" + f.org + ")" : ""}`,
+        html: `<p>Feedback on <b>${esc(w.title)}</b>.</p><table>${rows}</table><p>${EMAIL_RE.test(email) ? "Reply to this email to answer them directly." : "No email given: find them by name in the webinar registrants."}${f.session === "YES" ? " They asked for a session: reply within 48 hours." : ""}${body.le === true ? " They want to know more about Let's Enterprise: send them the Working BBA overview." : ""}</p>`,
       });
       captured = true;
     }

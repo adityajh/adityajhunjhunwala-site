@@ -110,17 +110,15 @@ textarea{min-height:96px;resize:vertical;line-height:1.5}
   </fieldset>
 
   <div class="q"><label for="useful">What was most useful? <span class="hint">An idea, a moment, a line</span></label>
-    <textarea id="useful" name="useful" maxlength="1500"></textarea></div>
+    <textarea id="useful" name="useful" required maxlength="1500"></textarea></div>
 
   <div class="q"><label for="better">What would have made it better?</label>
     <textarea id="better" name="better" maxlength="1500"></textarea></div>
 
   <div class="q row2">
     <div><label for="name">Your name</label><input type="text" id="name" name="name" autocomplete="name" required maxlength="60"></div>
-    <div><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" required maxlength="120"></div>
+    <div><label for="org">Firm or school <span class="hint">Optional</span></label><input type="text" id="org" name="org" autocomplete="organization" maxlength="70"></div>
   </div>
-  <div class="q"><label for="org">Firm or school <span class="hint">Optional</span></label>
-    <input type="text" id="org" name="org" autocomplete="organization" maxlength="70"></div>
 
   <div class="q">
     <label class="check"><input type="checkbox" name="session"><span>I would like a session like this for my students or their parents.</span></label>
@@ -150,25 +148,27 @@ textarea{min-height:96px;resize:vertical;line-height:1.5}
   function val(n){var el=form.querySelector('input[name="'+n+'"]:checked');return el?el.value:'';}
   form.addEventListener('submit',function(e){
     e.preventDefault();
-    var F=form.elements, name=F['name'].value.trim(), email=F['email'].value.trim();
+    var F=form.elements, name=F['name'].value.trim(), useful=F['useful'].value.trim();
     var rating=val('rating');
     if(!rating){msg.textContent='Please pick a number from 0 to 10.';document.getElementById('scale').scrollIntoView({behavior:'smooth',block:'center'});return;}
+    if(useful.length<2){msg.textContent='Please tell us what was most useful.';F['useful'].focus();return;}
     if(name.length<2){msg.textContent='Please add your name.';F['name'].focus();return;}
-    if(!EMAIL.test(email)){msg.textContent='Please add a valid email.';F['email'].focus();return;}
+
     go.disabled=true; msg.textContent='Sending…';
     fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
-      magnet:'counsellor-feedback-2026-12-16',name:name,email:email,org:F['org'].value.trim(),
-      rating:rating,tool:val('tool'),useful:F['useful'].value.trim(),better:F['better'].value.trim(),
+      magnet:'counsellor-feedback-2026-12-16',name:name,org:F['org'].value.trim(),
+      rating:rating,tool:val('tool'),useful:useful,better:F['better'].value.trim(),
       session:F['session'].checked,le:F['le'].checked,quote:F['quote'].checked,hpot:F['hpot'].value,t:Date.now()-t0})})
     .then(function(r){return r.json().then(function(j){return {s:r.status,j:j};});})
     .then(function(r){
       if(r.s===429){throw new Error('rate');}
+      if(r.j&&r.j.error==='bad_useful'){throw new Error('useful');}
       if(!r.j||!r.j.ok){throw new Error('bad');}
       document.getElementById('thanks').textContent='Thank you, '+name.split(/\s+/)[0]+'. I read every response myself.';
       form.style.display='none'; var d=document.getElementById('done'); d.style.display='block'; d.scrollIntoView({behavior:'smooth',block:'start'});
     }).catch(function(err){
       go.disabled=false;
-      msg.textContent=(err&&err.message==='rate')?'Too many tries from this connection. Please wait a few minutes and send again.':'That did not go through. Please try again, or write to aditya@letsenterprise.in.';
+      msg.textContent=(err&&err.message==='useful')?'Please tell us what was most useful.':(err&&err.message==='rate')?'Too many tries from this connection. Please wait a few minutes and send again.':'That did not go through. Please try again, or write to aditya@letsenterprise.in.';
     });
   });
 })();
