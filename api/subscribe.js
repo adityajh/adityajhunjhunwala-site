@@ -27,6 +27,7 @@ const WEBINARS = {
     notifyCc: ["akshay@letsenterprise.in", "akshayaj224@gmail.com"], // Akshay Jain, counsellor funnel owner (both addresses, Adi 1 Dec 2026)
     title: "Change the question: two tools you can use the next day",
     when: "Thursday 14 January 2027, 11:00 am to 12:30 pm IST, online",
+    short: "Thu 14 Jan", // used in the confirmation subject
   },
 };
 // A page cached before the move still posts an old key: treat it as the 14 Jan session.
@@ -224,7 +225,7 @@ export default async function handler(req, res) {
         const first = contact.first_name || "there";
         await sendEmail(key, {
           from: FROM, to: [email], reply_to: NOTIFY_TO,
-          subject: "You are registered: Change the question, Wed 16 Dec",
+          subject: `You are registered: Change the question, ${w.short}`,
           html: `<p>Hi ${esc(first)},</p><p>You are registered for <b>${esc(w.title)}</b>.</p><p><b>When:</b> ${esc(w.when)}.</p><p><b>Something to use tomorrow:</b> <a href="https://www.adityajhunjhunwala.com/counsellors/webinar/eight-questions-before-which-college.pdf">Eight questions to ask before &ldquo;which college?&rdquo;</a> (one-page PDF). Print it, ask the student and the parent separately, and start with the rows where their answers differ.</p><p>I will email you the joining link before the session, and a reminder the day before. After the session you get printable templates for the two tools we run live, whether or not you make it live.</p><p>If you have a student case you would like us to think about together, just reply to this email.</p><p>Aditya</p><p style="color:#8C8577;font-size:13px">You are getting this because you registered at adityajhunjhunwala.com/counsellors/webinar. Reply "unsubscribe" and we will remove you.</p>`,
         });
       }
