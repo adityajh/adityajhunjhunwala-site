@@ -10,8 +10,9 @@ const AUDIENCES = {
   portfolio: "964241d7-e734-4287-b671-dfa8d7168e31", // Magnet: Portfolio (Build your proof of work)
   letters:   "c58a5996-3a4d-4b59-9535-dd046c8c4a4b", // AdiLetters (Eat. Play. Love. weekly letter)
   pyma:      "e7dfca31-3954-48ed-bfae-84e88f62115b", // Magnet: PYMA (career archetype session)
-  "counsellor-webinar-2026-12-16": "6c7c5d80-3b4e-4cb4-951e-618af23d4987", // Webinar: Change the question (16 Dec 2026), /counsellors/webinar
-  "counsellor-webinar-2026-12-12": "6c7c5d80-3b4e-4cb4-951e-618af23d4987", // old key: a page cached before the move to 16 Dec
+  "counsellor-webinar-2027-01-14": "5e09cac3-df17-4782-952d-a4ef8b3c5b2f", // Webinar: Change the question (14 Jan 2027), /counsellors/webinar
+  "counsellor-webinar-2026-12-16": "5e09cac3-df17-4782-952d-a4ef8b3c5b2f", // old key: a page cached before the move to 14 Jan now registers for 14 Jan (16 Dec list stays in 6c7c5d80-3b4e-4cb4-951e-618af23d4987)
+  "counsellor-webinar-2026-12-12": "5e09cac3-df17-4782-952d-a4ef8b3c5b2f", // older cached key, same
   "counsellor-worksheets": "29c5cd2b-37f3-4944-956f-0cccc2d93758", // Magnet: counsellor worksheets, /counsellors/worksheets (name-stamped PDFs)
   "counsellor-feedback-2026-12-16": "6c7c5d80-3b4e-4cb4-951e-618af23d4987", // Feedback form, /counsellors/feedback (no audience write; key only validates)
 };
@@ -20,16 +21,17 @@ const AUDIENCES = {
 // (contact + org, tag, a call reminder when they ask for a session), and a notification to Adi that
 // says whether the CRM write worked. Registrants get a short confirmation.
 const WEBINARS = {
-  "counsellor-webinar-2026-12-16": {
-    crmTag: "Webinar-16Dec2026", // moved from 12 Dec on 30 Nov 2026; earlier registrants keep Webinar-12Dec2026
+  "counsellor-webinar-2027-01-14": {
+    crmTag: "Webinar-14Jan2027", // second session; must exist in the CRM tag registry. 16 Dec registrants keep Webinar-16Dec2026
     crmSessionTag: "Session requested", // must exist in the CRM tag registry (Tags page); added in its own call
     notifyCc: ["akshay@letsenterprise.in", "akshayaj224@gmail.com"], // Akshay Jain, counsellor funnel owner (both addresses, Adi 1 Dec 2026)
     title: "Change the question: two tools you can use the next day",
-    when: "Wednesday 16 December 2026, 11:00 am to 12:00 noon IST, online",
+    when: "Thursday 14 January 2027, 11:00 am to 12:30 pm IST, online",
   },
 };
-// A page cached before the move still posts the old key: treat it as the 16 Dec session.
-WEBINARS["counsellor-webinar-2026-12-12"] = WEBINARS["counsellor-webinar-2026-12-16"];
+// A page cached before the move still posts an old key: treat it as the 14 Jan session.
+WEBINARS["counsellor-webinar-2026-12-16"] = WEBINARS["counsellor-webinar-2027-01-14"];
+WEBINARS["counsellor-webinar-2026-12-12"] = WEBINARS["counsellor-webinar-2027-01-14"];
 
 // Downloads that capture a counsellor: same CRM path and notification as the webinar, no confirmation
 // email (the PDF is made and downloaded in the browser, stamped with their name).
