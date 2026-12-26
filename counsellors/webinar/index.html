@@ -86,6 +86,7 @@ background:var(--goldb);color:var(--navy);border:2px solid var(--navy);border-ra
 .panel .sub{color:var(--grey2);font-size:16px;margin-bottom:20px}
 .field{margin-bottom:14px}
 .field label{display:block;font-size:16px;font-weight:600;margin-bottom:6px;color:var(--cream)}
+.field label .opt{font-weight:400;opacity:.75}
 .field input,.field select{width:100%;font:16px var(--sans);color:var(--navy);background:var(--cream);border:2px solid var(--cream);border-radius:4px;padding:12px 12px;min-height:48px}
 .field input:focus,.field select:focus{outline:none;border-color:var(--teall);box-shadow:0 0 0 3px rgba(94,234,212,.35)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -474,6 +475,7 @@ details.more summary{color:var(--navy);text-decoration:underline;text-underline-
         <p class="err" id="werr" role="alert">Please add your name, a valid email, your role and your city.</p>
         <div class="field"><label for="wname">Your name</label><input id="wname" name="name" autocomplete="name" required></div>
         <div class="field"><label for="wemail">Email</label><input id="wemail" name="email" type="email" autocomplete="email" inputmode="email" required></div>
+        <div class="field"><label for="wphone">Phone or WhatsApp <span class="opt">(optional)</span></label><input id="wphone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20"></div>
         <div class="two">
           <div class="field"><label for="wrole">I am a</label>
             <select id="wrole" name="role" required>
@@ -487,9 +489,8 @@ details.more summary{color:var(--navy);text-decoration:underline;text-underline-
           <div class="field"><label for="wcity">City</label><input id="wcity" name="city" autocomplete="address-level2" required></div>
         </div>
         <details class="more">
-          <summary>Add your organisation and WhatsApp (optional)</summary>
+          <summary>Add your organisation (optional)</summary>
           <div class="field"><label for="worg">School, practice or organisation</label><input id="worg" name="org" autocomplete="organization"></div>
-          <div class="field"><label for="wphone">WhatsApp number, for the reminder</label><input id="wphone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
         </details>
         <div class="hp" aria-hidden="true"><label for="wwebsite">Leave this empty</label><input id="wwebsite" name="website" tabindex="-1" autocomplete="off"></div>
         <label class="check"><input type="checkbox" id="wsession"> <span>I'd also like a session for my students or parents</span></label>
